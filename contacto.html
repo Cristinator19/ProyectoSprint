@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contacto | Portfolio de Cristina Roda</title>
+
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <script type="module" src="./js/main.js"></script>
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://res-console.cloudinary.com/dardl7ht/thumbnails/transform/v1/image/upload/Y19maWxsLGhfMjAwLHdfMjAw/v1/bm9jaGU=/template_primary"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html" class="logo">CR</a>
+
+      <nav aria-label="menu" id="menu">
+        <ul class="menu-list">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#cheatsheets">Cheatsheets</a></li>
+          <li><a href="index.html#recursos">Recursos</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <!-- Botón hamburguesa -->
+      <button
+        class="hamburger"
+        id="hamburger"
+        type="button"
+        aria-label="Menú de navegación"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+
+    <main>
+      <h1 class="titulo-contacto">Contacto</h1>
+
+      <p>
+        ¿Quieres ponerte en contacto conmigo? Rellena el formulario y me pondré
+        en contacto contigo lo antes posible.
+      </p>
+
+      <form action="#" method="post">
+        <fieldset>
+          <legend>Formulario de contacto</legend>
+
+          <p>Rellena los siguientes campos para contactar conmigo.</p>
+
+          <div>
+            <label for="nombre">Nombre</label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              placeholder="Escribe tu nombre"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="tu@email.com"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="asunto">Asunto</label>
+            <input
+              type="text"
+              id="asunto"
+              name="asunto"
+              placeholder="Escribe el asunto"
+              required
+            />
+          </div>
+
+          <div>
+            <label for="mensaje">Mensaje</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="5"
+              cols="40"
+              placeholder="Escribe aquí tu mensaje"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit">Enviar mensaje</button>
+        </fieldset>
+      </form>
+    </main>
+
+    <footer class="footer">
+      <nav aria-label="Navegación del pie de página">
+        <ul class="footer-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li>
+            <a href="index.html" target="_blank" rel="noopener noreferrer">
+              GitHub
+            </a>
+          </li>
+
+          <li>
+            <a href="index.html" target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <p>Hecho con <span class="heart">❤️</span> por Cristina</p>
+
+      <p>&copy; 2026 Cristina Roda - Portfolio personal</p>
+    </footer>
+  </body>
+</html>
