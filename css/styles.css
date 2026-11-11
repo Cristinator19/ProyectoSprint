@@ -74,6 +74,7 @@ body {
 }
 
 main {
+  width: 100%; /* Ocupa el ancho disponible de la pantalla */
   max-width: 1200px; /* Ancho máximo del contenido */
   margin: var(--header-height) auto 0; /* Deja espacio para el header y centra horizontalmente */
   padding: var(--spacing-lg) var(--spacing-md); /* 48px arriba/abajo y 24px a los lados */
@@ -150,6 +151,12 @@ main {
   border-radius: 16px; /* Redondea las esquinas */
   margin: 0 auto; /* Centra la imagen horizontalmente */
 }
+/* IMAGEN PRINCIPAL EN MÓVILES */
+@media (max-width: 576px) {
+  .imagen {
+    height: 300px; /* Reduce la altura en pantallas pequeñas */
+  }
+}
 
 main h1 {
   font-size: var(--spacing-lg); /* Tamaño grande 48px para el nombre */
@@ -219,28 +226,18 @@ main h1 {
   border-color: var(--accent); /* Mantiene el borde azul */
 }
 
-#skills,
-#cheatsheets,
-#recursos {
-  margin-top: var(--spacing-lg); /* Separación superior de 48px */
-  padding-top: var(--spacing-md); /* Espacio interior superior de 24px */
-  /*  border-bottom: 3px solid var(--secondary); /* Línea roja superior */
-}
-
-/*LÍNEA ROJA*/
-#skills h2,
-#cheatsheets h2,
-#recursos h2,
-.titulo-contacto,
-.titulo-about {
-  display: inline-block; /* El elemento ocupa solo el ancho de su contenido,
-  esto hace que no ocupe todo el ancho, si no el contenido */
+/* TÍTULOS DE LAS SECCIONES */
+.titulo-seccion {
+  display: inline-block; /* Ajusta el ancho al contenido del título */
   font-size: 32px; /* Tamaño de los títulos */
   font-weight: var(--font-bold); /* Negrita de grosor 700 */
-  color: var(--primary); /* Azul oscuro */
-  margin-bottom: var(--spacing-md); /* Espacio inferior de 24px */
-  padding-bottom: var(--spacing-sm); /* Espacio entre título y línea */
+  color: var(--primary); /* Color azul oscuro */
+  margin-bottom: var(--spacing-md); /* Separación inferior de 24px */
+  padding-bottom: var(--spacing-sm); /* Espacio entre texto y línea */
   border-bottom: 3px solid var(--secondary); /* Línea roja debajo del título */
+}
+main > .titulo-seccion:first-child {
+  margin-top: 0; /* Elimina el margen superior de los títulos principales */
 }
 
 .skills {
@@ -249,37 +246,50 @@ main h1 {
   gap: var(--spacing-md); /* Separación de 24px entre tarjetas */
 }
 
-.skill {
-  flex: 1 1 250px; /* Permite que las tarjetas crezcan, se reduzcan y tienen un ancho base de 250px */
+/* TARJETAS */
+.info-card {
   background-color: var(--white); /* Fondo blanco */
   border: 1px solid var(--grey-light); /* Borde gris suave */
   border-radius: 10px; /* Esquinas redondeadas */
   padding: var(--spacing-md); /* Espacio interior de 24px */
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* Sombra suave */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  margin-bottom: var(--spacing-md); /* Separación entre tarjetas */
+  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.18); /* Sombra azul suave */
+  transition: transform 0.3s ease, box-shadow 0.3s ease; /* Animación suave */
 }
 
 /* TÍTULOS DE LAS TARJETAS */
-.skill h3 {
-  font-size: 20px; /* Tamaño del título */
-  font-weight: var(--font-bold); /* Negrita 700 */
+.info-card h3 {
+  font-size: 22px; /* Tamaño del título */
+  font-weight: var(--font-bold); /* Negrita de grosor 700 */
   color: var(--accent); /* Azul brillante */
-  margin-bottom: var(--spacing-sm); /* Separación inferior de 16px */
+  margin-bottom: var(--spacing-xs); /* Separación inferior de 8px */
 }
 
-/* TEXTO DE LAS TARJETAS */
-.skill p {
-  font-size: 14px; /* Tamaño del texto */
-  font-weight: var(--font-regular); /* Grosor normal */
-  color: var(--grey-dark); /* Gris oscuro */
-  line-height: 1.6; /* Separación entre líneas */
+/* EFECTO AL PASAR EL RATÓN */
+.skills .info-card:hover {
+  transform: translateY(-5px); /* Eleva la tarjeta 5px */
+  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.30); /* Intensifica la sombra azul */
 }
 
-.skill:hover {
-  transform: translateY(-5px); /* Desplaza la tarjeta 5px hacia arriba */
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* Aumenta la sombra */
+/* TARJETAS DENTRO DE HABILIDADES */
+.skills .info-card {
+  flex: 1 1 250px; /* Permite crecer, reducirse y partir de 250px de ancho */
 }
 
+/* DESCRIPCIONES DE LAS TARJETAS */
+.skills .info-card p {
+  font-size: 15px; /* Tamaño del texto */
+  font-weight: var(--font-regular); /* Grosor normal de 400 */
+  color: var(--grey-dark); /* Color gris oscuro */
+  line-height: 1.7; /* Separación entre líneas */
+}
+
+/* SEPARACIÓN DE LAS SECCIONES */
+.seccion {
+  margin-top: var(--spacing-lg); /* Separación superior de 48px */
+  padding-top: var(--spacing-md); /* Espacio interior superior de 24px */
+  scroll-margin-top: var(--header-height); /* Deja espacio al navegar a una sección */
+}
 /*------------------------------ FOOTER------------------------------ */
 .footer {
   background-color: var(--dark); /* Fondo negro */
@@ -380,10 +390,8 @@ main h1 {
   }
 }
 
-/* CONTACTO TITULO*/
-.titulo-contacto {
-  margin-top: 0; /* Elimina el margen superior del h1 general */
-}
+
+
 /* FORMULARIO DE CONTACTO */
 
 form {
@@ -467,137 +475,125 @@ form button:hover {
 }
 
 
-/* ---------------- ABOUT ---------------- */
-/* TÍTULO DE LA PÁGINA SOBRE MÍ */
-.titulo-about {
-  margin-top: 0;
+
+/* ---------------------- ABOUT ---------------------- */
+
+/* SUBTÍTULO INTRODUCTORIO */
+.subtitulo {
+  font-size: 16px; /* Tamaño del texto */
+  color: var(--grey-dark); /* Color gris oscuro */
+  line-height: 1.7; /* Separación entre líneas */
 }
 
-/* PRESENTACIÓN PERSONAL */
+/* ---------------- BIOGRAFÍA PERSONAL ---------------- */
+
+/* CONTENEDOR DE LA PRESENTACIÓN */
 .about-presentacion {
-  display: flex; /* Coloca la imagen y el texto en horizontal */
+  display: flex; /* Coloca fotografía y texto horizontalmente */
   align-items: center; /* Centra ambos elementos verticalmente */
-  gap: var(--spacing-lg); /* Separación de 48px entre imagen y texto */
+  gap: var(--spacing-lg); /* Separación de 48px */
   margin-top: var(--spacing-lg); /* Separación superior de 48px */
 }
 
 /* CONTENEDOR DE LA IMAGEN */
 .about-imagen {
-  flex: 1; /* La imagen ocupa 1 parte del espacio flexible disponible */
+  flex: 1; /* Ocupa una parte del espacio flexible disponible */
+  min-width: 0; /* Permite reducir su ancho sin desbordarse */
 }
 
 /* FOTOGRAFÍA */
 .about-imagen img {
-  width: 100%; /* La imagen ocupa todo el ancho de su contenedor */
-  height: 400px; /* Establece una altura fija de 400px */
-  object-fit: cover; /* Ajusta la imagen sin deformarla, recortando si es necesario */
-  border-radius: 12px; /* Redondea las esquinas de la fotografía */
+  display: block; /* Elimina el espacio inferior de las imágenes inline */
+  width: 100%; /* Ocupa todo el ancho del contenedor */
+  height: 400px; /* Altura fija de 400px */
+  object-fit: cover; /* Ajusta y recorta la imagen sin deformarla */
+  border-radius: 12px; /* Esquinas redondeadas */
 }
 
 /* CONTENEDOR DEL TEXTO */
 .about-contenido {
-  flex: 2; /* El texto ocupa 2 partes del espacio flexible disponible */
+  flex: 2; /* Ocupa dos partes del espacio flexible disponible */
+  min-width: 0; /* Evita desbordamientos en Flexbox */
 }
 
 /* NOMBRE */
 .about-contenido h2 {
   font-size: 28px; /* Tamaño del nombre */
   font-weight: var(--font-bold); /* Negrita de grosor 700 */
-  color: var(--primary); /* Color azul oscuro */
+  color: var(--primary); /* Azul oscuro */
   margin-bottom: var(--spacing-sm); /* Separación inferior de 16px */
 }
 
 /* SUBTÍTULO PROFESIONAL */
 .about-contenido h3 {
-  font-size: 20px; /* Tamaño del subtítulo profesional */
+  font-size: 20px; /* Tamaño del subtítulo */
   font-weight: var(--font-medium); /* Grosor medio de 500 */
-  color: var(--accent); /* Color azul brillante */
+  color: var(--accent); /* Azul brillante */
   margin-bottom: var(--spacing-md); /* Separación inferior de 24px */
 }
 
 /* PÁRRAFOS DE LA PRESENTACIÓN */
 .about-contenido p {
   font-size: 16px; /* Tamaño del texto */
-  line-height: 1.8; /* Espaciado entre líneas para facilitar la lectura */
+  line-height: 1.8; /* Separación entre líneas */
   margin-bottom: var(--spacing-sm); /* Separación inferior de 16px */
 }
 
-/* ---------------- DISEÑO RESPONSIVE ---------------- */
 
-/* ADAPTACIÓN PARA TABLETS Y MÓVILES */
-@media (max-width: 576px) {
-  .about-presentacion {
-    flex-direction: column; /* Coloca la imagen encima del texto */
-  }
-
-  .about-imagen,
-  .about-contenido {
-    width: 100%; /* Ambos contenedores ocupan todo el ancho disponible */
-  }
-}
-
-
-/* ---------------- EXPERIENCIA PROFESIONAL ---------------- */
-
-/* CONTENEDOR DE EXPERIENCIA */
-.about-experiencia {
-  margin-top: var(--spacing-lg); /* Separación superior de 48px respecto a la presentación */
-  padding-top: var(--spacing-md); /* Espacio interior superior de 24px */
-}
-
-/* TÍTULO EXPERIENCIA */
-.about-experiencia h2 {
-  display: inline-block; /* Ajusta la línea roja al ancho del título */
-  font-size: 32px; /* Tamaño del título */
-  font-weight: var(--font-bold); /* Negrita de grosor 700 */
-  color: var(--primary); /* Color azul oscuro */
-  margin-bottom: var(--spacing-md); /* Separación inferior de 24px */
-  padding-bottom: var(--spacing-sm); /* Espacio entre el texto y la línea roja */
-  border-bottom: 3px solid var(--secondary); /* Línea roja debajo del título */
-}
-
-/* TARJETA DE EXPERIENCIA */
-.experiencia-item {
-  background-color: var(--white); /* Fondo blanco */
-  border: 1px solid var(--grey-light); /* Borde gris suave */
-  border-radius: 10px; /* Esquinas redondeadas */
-  padding: var(--spacing-md); /* Espacio interior de 24px */
-  margin-bottom: var(--spacing-md); /* Separación inferior entre experiencias */
-  box-shadow: 0 2px 8px rgba(52, 152, 219, 0.18); /* Sombra suave */
-}
-
-/* NOMBRE DE LA EMPRESA Y PUESTO */
-.experiencia-item h3 {
-  font-size: 22px; /* Tamaño del puesto profesional */
-  font-weight: var(--font-bold); /* Negrita de grosor 700 */
-  color: var(--accent); /* Color azul brillante */
-  margin-bottom: var(--spacing-xs); /* Separación inferior de 8px */
-}
-
-/* FECHAS DEL PUESTO */
-.experiencia-fecha {
+/* FECHAS */
+.subtitulo-fecha {
   font-size: 14px; /* Tamaño de las fechas */
   font-weight: var(--font-medium); /* Grosor medio de 500 */
   color: var(--grey); /* Color gris */
   margin-bottom: var(--spacing-sm); /* Separación inferior de 16px */
 }
 
-/* DESCRIPCIÓN DEL PUESTO */
-.experiencia-descripcion {
+/* CENTRO EDUCATIVO */
+.centro-educativo {
+  font-size: 16px; /* Tamaño del centro educativo */
+  font-weight: var(--font-medium); /* Grosor medio de 500 */
+  color: var(--primary); /* Azul oscuro */
+  margin-bottom: var(--spacing-xs); /* Separación inferior de 8px */
+}
+
+/* DESCRIPCIONES DE EXPERIENCIA Y EDUCACIÓN */
+.descripcion {
   font-size: 16px; /* Tamaño del texto */
-  line-height: 1.8; /* Espaciado entre líneas */
+  font-weight: var(--font-regular); /* Grosor normal de 400 */
+  color: var(--grey-dark); /* Gris oscuro */
+  line-height: 1.8; /* Separación entre líneas */
   margin-bottom: var(--spacing-sm); /* Separación inferior de 16px */
 }
 
-/* LISTA DE RESPONSABILIDADES */
-.experiencia-lista {
-  list-style: disc; /* Muestra puntos delante de cada responsabilidad */
+/* LISTAS DE RESPONSABILIDADES */
+.lista-detalles {
+  list-style: disc; /* Recupera las viñetas eliminadas por reset.css */
   padding-left: var(--spacing-md); /* Sangría izquierda de 24px */
 }
 
 /* ELEMENTOS DE LA LISTA */
-.experiencia-lista li {
-  font-size: 15px; /* Tamaño del texto de la lista */
+.lista-detalles li {
+  font-size: 15px; /* Tamaño del texto */
   line-height: 1.7; /* Separación entre líneas */
   margin-bottom: var(--spacing-xs); /* Separación inferior de 8px */
+}
+
+/* ---------------- DISEÑO RESPONSIVE ---------------- */
+
+/* TABLETS Y MÓVILES */
+@media (max-width: 768px) {
+  .about-presentacion {
+    flex-direction: column; /* Coloca la foto encima del texto */
+  }
+
+  .about-imagen,
+  .about-contenido {
+    width: 100%; /* Ambos ocupan todo el ancho disponible */
+  }
+
+  .about-imagen img {
+    height: auto; /* Mantiene la proporción original en móviles */
+    max-height: 400px; /* Limita la altura máxima */
+    object-fit: cover; /* Evita deformaciones */
+  }
 }
