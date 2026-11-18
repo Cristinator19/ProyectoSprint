@@ -16,356 +16,310 @@
     />
   </head>
   <body>
-    <header class="header">
-      <a href="index.html" class="logo">CR</a>
+    <!-- Header cargado desde JavaScript -->
+    <header id="header-container" class="header"></header>
 
-      <nav aria-label="menu" id="menu">
-        <ul class="menu-list">
-          <li><a href="about.html">About</a></li>
-          <li><a href="index.html#skills">Skills</a></li>
-          <li><a href="index.html#cheatsheets">Cheatsheets</a></li>
-          <li><a href="index.html#recursos">Recursos</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
-        </ul>
-      </nav>
+ 
 
-      <!-- Botón hamburguesa -->
-      <button
-        class="hamburger"
-        id="hamburger"
-        type="button"
-        aria-label="Menú de navegación"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-    </header>
+    <main class="about-page">
 
+      <!-- TÍTULO PRINCIPAL -->
+      <h1 class="titulo-seccion">Sobre mí</h1>
 
-
-    
-
-<main class="about-page">
-
-  <!-- TÍTULO PRINCIPAL -->
-  <h1 class="titulo-seccion">Sobre mí</h1>
-
-  <p class="subtitulo">
-    Mi experiencia, formación y trayectoria profesional
-  </p>
-
-  <!-- ---------------- BIOGRAFÍA PERSONAL ---------------- -->
-  <section class="about-presentacion">
-
-    <!-- FOTOGRAFÍA -->
-    <div class="about-imagen">
-      <img
-        src="https://res.cloudinary.com/dardl7ht/image/upload/v1794936194/cris_japon_cute_-_short.png"
-        alt="Fotografía de Cristina Roda"
-      />
-    </div>
-
-    <!-- PRESENTACIÓN PROFESIONAL -->
-    <div class="about-contenido">
-
-      <h2>Cristina Roda</h2>
-
-      <h3>
-        Desarrolladora de Software |
-        Automatización Industrial &amp; Desarrollo Web
-      </h3>
-
-      <p>
-        Soy Cristina Roda, desarrolladora de software con
-        más de 7 años de experiencia en automatización
-        industrial, programación y desarrollo de aplicaciones.
-        Estoy especializada en el diseño e implementación de
-        sistemas de control para maquinaria industrial,
-        trabajando con tecnologías PLC, HMI, SCADA y
-        comunicaciones industriales. A lo largo de mi
-        trayectoria he participado en proyectos
-        multidisciplinares, desde el análisis de requisitos
-        y la definición de soluciones técnicas hasta la
-        programación, integración, puesta en marcha y
-        optimización de sistemas. Actualmente estoy ampliando
-        mis conocimientos en desarrollo web con HTML, CSS y
-        JavaScript, con el objetivo de combinar mi experiencia
-        en ingeniería de software con nuevas tecnologías y
-        entornos de desarrollo.
+      <p class="subtitulo">
+        Mi experiencia, formación y trayectoria profesional
       </p>
 
-      <!-- BOTONES SOCIALES: REUTILIZAMOS CSS EXISTENTE -->
-      <div class="social-links">
-        <a href="#" class="btn">GitHub</a>
-        <a href="#" class="btn">LinkedIn</a>
-        <a href="contacto.html" class="btn btn-secondary">
-          Contacto
-        </a>
+      <!-- ---------------- BIOGRAFÍA PERSONAL ---------------- -->
+      <section class="about-presentacion">
+
+        <!-- FOTOGRAFÍA -->
+        <div class="about-imagen">
+          <img
+            src="https://res.cloudinary.com/dardl7ht/image/upload/v1794936194/cris_japon_cute_-_short.png"
+            alt="Fotografía de Cristina Roda"
+          />
+        </div>
+
+        <!-- PRESENTACIÓN PROFESIONAL -->
+        <div class="about-contenido">
+
+          <h2>Cristina Roda</h2>
+
+          <h3>
+            Desarrolladora de Software |
+            Automatización Industrial &amp; Desarrollo Web
+          </h3>
+
+          <p>
+            Soy Cristina Roda, desarrolladora de software con
+            más de 7 años de experiencia en automatización
+            industrial, programación y desarrollo de aplicaciones.
+            Estoy especializada en el diseño e implementación de
+            sistemas de control para maquinaria industrial,
+            trabajando con tecnologías PLC, HMI, SCADA y
+            comunicaciones industriales. A lo largo de mi
+            trayectoria he participado en proyectos
+            multidisciplinares, desde el análisis de requisitos
+            y la definición de soluciones técnicas hasta la
+            programación, integración, puesta en marcha y
+            optimización de sistemas. Actualmente estoy ampliando
+            mis conocimientos en desarrollo web con HTML, CSS y
+            JavaScript, con el objetivo de combinar mi experiencia
+            en ingeniería de software con nuevas tecnologías y
+            entornos de desarrollo.
+          </p>
+
+          <!-- BOTONES SOCIALES: REUTILIZAMOS CSS EXISTENTE -->
+          <div class="social-links">
+            <a href="#" class="btn">GitHub</a>
+            <a href="#" class="btn">LinkedIn</a>
+            <a href="contacto.html" class="btn btn-secondary">
+              Contacto
+            </a>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ---------------- EXPERIENCIA PROFESIONAL ---------------- -->
+      <section class="seccion">
+
+        <h2 class="titulo-seccion">Experiencia</h2>
+
+        <article class="info-card">
+
+          <h3>
+            AND&amp;OR Research:
+            Desarrolladora de Software Industrial
+          </h3>
+
+          <p class="subtitulo-fecha">
+            Abril 2018 - Febrero 2026
+          </p>
+
+          <p class="descripcion">
+            Desarrollo e implementación de software para
+            maquinaria industrial de embotellado y
+            automatización de procesos, participando en
+            todas las fases del proyecto, desde el análisis
+            de requisitos hasta la puesta en marcha.
+          </p>
+
+          <ul class="lista-detalles">
+            <li>
+              Programación de PLC con Siemens, Omron y
+              Schneider Electric.
+            </li>
+            <li>
+              Desarrollo de interfaces HMI y sistemas
+              de supervisión SCADA.
+            </li>
+            <li>
+              Integración de sistemas mediante redes
+              industriales Profinet, EtherCAT y Modbus.
+            </li>
+            <li>
+              Desarrollo e integración de sistemas
+              de control de movimiento (Motion Control).
+            </li>
+            <li>
+              Realización de pruebas FAT y SAT,
+              validación y puesta en marcha de maquinaria.
+            </li>
+            <li>
+              Coordinación técnica de proyectos y
+              colaboración con equipos multidisciplinares.
+            </li>
+            <li>
+              Formación y soporte técnico a nuevos
+              integrantes del departamento.
+            </li>
+          </ul>
+
+        </article>
+
+        <!-- EXPERIENCIA EN ALTRAN -->
+        <article class="info-card">
+
+          <h3>Altran: Desarrolladora Unity (VR/AR)</h3>
+          <p class="subtitulo-fecha">Mayo 2017 - Mayo 2018</p>
+
+          <p class="descripcion">
+            Desarrollo de aplicaciones de realidad virtual
+            y aumentada mediante Unity, participando
+            en la creación de entornos interactivos,
+            integración de funcionalidades y pruebas
+            de software.
+          </p>
+
+        </article>
+
+        <!-- PROYECTO DE INVESTIGACIÓN U-TAD -->
+        <article class="info-card">
+
+          <h3>U-tad: Programadora Unity - Proyecto InmersArte</h3>
+          <p class="subtitulo-fecha">Diciembre 2015 - Agosto 2016</p>
+
+          <p class="descripcion">
+            Participación en un proyecto de investigación
+            centrado en el desarrollo de experiencias
+            inmersivas de realidad virtual aplicadas
+            a la visualización de obras pictóricas.
+          </p>
+
+        </article>
+
+      </section>
+
+      <!-- ---------------- EDUCACIÓN ---------------- -->
+    <section class="seccion">
+
+      <h2 class="titulo-seccion">Educación</h2>
+
+      <!-- DESARROLLO CON INTELIGENCIA ARTIFICIAL -->
+      <article class="info-card">
+        <h3>Desarrollo con Inteligencia Artificial</h3>
+        <p class="centro-educativo">The Bridge</p>
+        <p class="subtitulo-fecha">2026 - En curso</p>
+
+        <p class="descripcion">
+          Formación en desarrollo web con HTML, CSS y
+          JavaScript, herramientas de desarrollo, control
+          de versiones con Git y GitHub y aplicación de
+          inteligencia artificial al desarrollo de software.
+        </p>
+      </article>
+
+      <!-- MÁSTER -->
+      <article class="info-card">
+        <h3>Máster Universitario en Computación Gráfica y Simulación</h3>
+        <p class="centro-educativo">U-tad</p>
+        <p class="subtitulo-fecha">2016</p>
+
+        <p class="descripcion">
+          Especialización en computación gráfica, simulación,
+          programación y desarrollo de aplicaciones de realidad
+          virtual. Proyecto final centrado en la creación de
+          una experiencia inmersiva basada en el Jardín de las
+          Delicias.
+        </p>
+      </article>
+
+      <!-- INGENIERÍA INFORMÁTICA -->
+      <article class="info-card">
+        <h3>Ingeniería Técnica en Informática de Sistemas</h3>
+        <p class="centro-educativo">Universidad de Cádiz (UCA)</p>
+        <p class="subtitulo-fecha">2015</p>
+
+        <p class="descripcion">
+          Formación en programación, ingeniería del software,
+          bases de datos, sistemas operativos, redes y
+          arquitectura de computadores. Proyecto final
+          desarrollado para la Policía Local de Cádiz.
+        </p>
+      </article>
+
+      <!-- ---------------- FORMACIÓN COMPLEMENTARIA ---------------- -->
+      <article class="info-card">
+
+        <h3>Formación complementaria</h3>
+
+        <ul class="lista-detalles">
+          <li>2025 - Curso avanzado de robótica KUKA.</li>
+          <li>2015 - Desarrollo de entornos virtuales con Oculus (U-tad).</li>
+          <li>2014 - Desarrollo HTML5, CSS3 y JavaScript (UPM).</li>
+        </ul>
+
+      </article>
+
+    </section>
+
+
+    <!-- ---------------- VALORES Y ENFOQUE ---------------- -->
+    <section class="seccion">
+
+      <h2 class="titulo-seccion">Valores y enfoque</h2>
+
+      <div class="skills">
+
+        <!-- TRABAJO EN EQUIPO -->
+        <article class="info-card">
+          <h3>Trabajo en equipo y colaboración</h3>
+          <p class="descripcion">
+            Valoro la colaboración y la comunicación entre
+            profesionales. Tengo experiencia trabajando
+            con equipos multidisciplinares y coordinando
+            proyectos para alcanzar objetivos comunes.
+          </p>
+        </article>
+
+        <!-- RESOLUCIÓN DE PROBLEMAS -->
+        <article class="info-card">
+          <h3>Resolución de problemas</h3>
+          <p class="descripcion">
+            Me gusta analizar problemas, identificar
+            sus causas y desarrollar soluciones prácticas
+            y eficientes, especialmente ante nuevos
+            desafíos técnicos.
+          </p>
+        </article>
+
+        <!-- ORGANIZACIÓN Y RESPONSABILIDAD -->
+        <article class="info-card">
+          <h3>Organización y responsabilidad</h3>
+          <p class="descripcion">
+            Soy organizada, responsable y comprometida
+            con mi trabajo. Considero fundamental
+            planificar las tareas, cumplir los objetivos
+            y mantener una comunicación clara.
+          </p>
+        </article>
+
+        <!-- APRENDIZAJE CONTINUO -->
+        <article class="info-card">
+          <h3>Aprendizaje continuo</h3>
+          <p class="descripcion">
+            Me interesa seguir aprendiendo y adaptarme
+            a nuevas tecnologías. Actualmente amplío
+            mis conocimientos en desarrollo web e
+            inteligencia artificial.
+          </p>
+        </article>
+
+        <!-- CALIDAD Y MEJORA CONTINUA -->
+        <article class="info-card">
+          <h3>Calidad y mejora continua</h3>
+          <p class="descripcion">
+            Busco desarrollar soluciones fiables,
+            mantenibles y eficientes, aplicando
+            buenas prácticas de programación,
+            validación y optimización de procesos.
+          </p>
+        </article>
+
+        <!-- COMUNICACIÓN Y FORMACIÓN -->
+        <article class="info-card">
+          <h3>Comunicación y formación</h3>
+          <p class="descripcion">
+            Disfruto compartiendo conocimientos y
+            ayudando a otros profesionales. He
+            participado en la formación de compañeros
+            y en el soporte técnico a clientes.
+          </p>
+        </article>
+
       </div>
 
-    </div>
-  </section>
-
-  <!-- ---------------- EXPERIENCIA PROFESIONAL ---------------- -->
-  <section class="seccion">
-
-    <h2 class="titulo-seccion">Experiencia</h2>
-
-    <article class="info-card">
-
-      <h3>
-        AND&amp;OR Research:
-        Desarrolladora de Software Industrial
-      </h3>
-
-      <p class="subtitulo-fecha">
-        Abril 2018 - Febrero 2026
-      </p>
-
-      <p class="descripcion">
-        Desarrollo e implementación de software para
-        maquinaria industrial de embotellado y
-        automatización de procesos, participando en
-        todas las fases del proyecto, desde el análisis
-        de requisitos hasta la puesta en marcha.
-      </p>
-
-      <ul class="lista-detalles">
-        <li>
-          Programación de PLC con Siemens, Omron y
-          Schneider Electric.
-        </li>
-        <li>
-          Desarrollo de interfaces HMI y sistemas
-          de supervisión SCADA.
-        </li>
-        <li>
-          Integración de sistemas mediante redes
-          industriales Profinet, EtherCAT y Modbus.
-        </li>
-        <li>
-          Desarrollo e integración de sistemas
-          de control de movimiento (Motion Control).
-        </li>
-        <li>
-          Realización de pruebas FAT y SAT,
-          validación y puesta en marcha de maquinaria.
-        </li>
-        <li>
-          Coordinación técnica de proyectos y
-          colaboración con equipos multidisciplinares.
-        </li>
-        <li>
-          Formación y soporte técnico a nuevos
-          integrantes del departamento.
-        </li>
-      </ul>
-
-    </article>
-
-    <!-- EXPERIENCIA EN ALTRAN -->
-    <article class="info-card">
-
-      <h3>Altran: Desarrolladora Unity (VR/AR)</h3>
-      <p class="subtitulo-fecha">Mayo 2017 - Mayo 2018</p>
-
-      <p class="descripcion">
-        Desarrollo de aplicaciones de realidad virtual
-        y aumentada mediante Unity, participando
-        en la creación de entornos interactivos,
-        integración de funcionalidades y pruebas
-        de software.
-      </p>
-
-    </article>
-
-    <!-- PROYECTO DE INVESTIGACIÓN U-TAD -->
-    <article class="info-card">
-
-      <h3>U-tad: Programadora Unity - Proyecto InmersArte</h3>
-      <p class="subtitulo-fecha">Diciembre 2015 - Agosto 2016</p>
-
-      <p class="descripcion">
-        Participación en un proyecto de investigación
-        centrado en el desarrollo de experiencias
-        inmersivas de realidad virtual aplicadas
-        a la visualización de obras pictóricas.
-      </p>
-
-    </article>
-
-  </section>
-
-  <!-- ---------------- EDUCACIÓN ---------------- -->
-<section class="seccion">
-
-  <h2 class="titulo-seccion">Educación</h2>
-
-  <!-- DESARROLLO CON INTELIGENCIA ARTIFICIAL -->
-  <article class="info-card">
-    <h3>Desarrollo con Inteligencia Artificial</h3>
-    <p class="centro-educativo">The Bridge</p>
-    <p class="subtitulo-fecha">2026 - En curso</p>
-
-    <p class="descripcion">
-      Formación en desarrollo web con HTML, CSS y
-      JavaScript, herramientas de desarrollo, control
-      de versiones con Git y GitHub y aplicación de
-      inteligencia artificial al desarrollo de software.
-    </p>
-  </article>
-
-  <!-- MÁSTER -->
-  <article class="info-card">
-    <h3>Máster Universitario en Computación Gráfica y Simulación</h3>
-    <p class="centro-educativo">U-tad</p>
-    <p class="subtitulo-fecha">2016</p>
-
-    <p class="descripcion">
-      Especialización en computación gráfica, simulación,
-      programación y desarrollo de aplicaciones de realidad
-      virtual. Proyecto final centrado en la creación de
-      una experiencia inmersiva basada en el Jardín de las
-      Delicias.
-    </p>
-  </article>
-
-  <!-- INGENIERÍA INFORMÁTICA -->
-  <article class="info-card">
-    <h3>Ingeniería Técnica en Informática de Sistemas</h3>
-    <p class="centro-educativo">Universidad de Cádiz (UCA)</p>
-    <p class="subtitulo-fecha">2015</p>
-
-    <p class="descripcion">
-      Formación en programación, ingeniería del software,
-      bases de datos, sistemas operativos, redes y
-      arquitectura de computadores. Proyecto final
-      desarrollado para la Policía Local de Cádiz.
-    </p>
-  </article>
-
-  <!-- ---------------- FORMACIÓN COMPLEMENTARIA ---------------- -->
-  <article class="info-card">
-
-    <h3>Formación complementaria</h3>
-
-    <ul class="lista-detalles">
-      <li>2025 - Curso avanzado de robótica KUKA.</li>
-      <li>2015 - Desarrollo de entornos virtuales con Oculus (U-tad).</li>
-      <li>2014 - Desarrollo HTML5, CSS3 y JavaScript (UPM).</li>
-    </ul>
-
-  </article>
-
-</section>
+    </section>
 
 
-<!-- ---------------- VALORES Y ENFOQUE ---------------- -->
-<section class="seccion">
-
-  <h2 class="titulo-seccion">Valores y enfoque</h2>
-
-  <div class="skills">
-
-    <!-- TRABAJO EN EQUIPO -->
-    <article class="info-card">
-      <h3>Trabajo en equipo y colaboración</h3>
-      <p class="descripcion">
-        Valoro la colaboración y la comunicación entre
-        profesionales. Tengo experiencia trabajando
-        con equipos multidisciplinares y coordinando
-        proyectos para alcanzar objetivos comunes.
-      </p>
-    </article>
-
-    <!-- RESOLUCIÓN DE PROBLEMAS -->
-    <article class="info-card">
-      <h3>Resolución de problemas</h3>
-      <p class="descripcion">
-        Me gusta analizar problemas, identificar
-        sus causas y desarrollar soluciones prácticas
-        y eficientes, especialmente ante nuevos
-        desafíos técnicos.
-      </p>
-    </article>
-
-    <!-- ORGANIZACIÓN Y RESPONSABILIDAD -->
-    <article class="info-card">
-      <h3>Organización y responsabilidad</h3>
-      <p class="descripcion">
-        Soy organizada, responsable y comprometida
-        con mi trabajo. Considero fundamental
-        planificar las tareas, cumplir los objetivos
-        y mantener una comunicación clara.
-      </p>
-    </article>
-
-    <!-- APRENDIZAJE CONTINUO -->
-    <article class="info-card">
-      <h3>Aprendizaje continuo</h3>
-      <p class="descripcion">
-        Me interesa seguir aprendiendo y adaptarme
-        a nuevas tecnologías. Actualmente amplío
-        mis conocimientos en desarrollo web e
-        inteligencia artificial.
-      </p>
-    </article>
-
-    <!-- CALIDAD Y MEJORA CONTINUA -->
-    <article class="info-card">
-      <h3>Calidad y mejora continua</h3>
-      <p class="descripcion">
-        Busco desarrollar soluciones fiables,
-        mantenibles y eficientes, aplicando
-        buenas prácticas de programación,
-        validación y optimización de procesos.
-      </p>
-    </article>
-
-    <!-- COMUNICACIÓN Y FORMACIÓN -->
-    <article class="info-card">
-      <h3>Comunicación y formación</h3>
-      <p class="descripcion">
-        Disfruto compartiendo conocimientos y
-        ayudando a otros profesionales. He
-        participado en la formación de compañeros
-        y en el soporte técnico a clientes.
-      </p>
-    </article>
-
-  </div>
-
-</section>
+    </main>
 
 
-</main>
+    <!-- Footer cargado desde JavaScript -->
+    <footer id="footer-container" class="footer"></footer>
 
-
-    <footer class="footer">
-      <nav aria-label="Navegación del pie de página">
-        <ul class="footer-list">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contacto.html">Contacto</a></li>
-          <li>
-            <a href="index.html" target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </li>
-
-          <li>
-            <a href="index.html" target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-          </li>
-        </ul>
-      </nav>
-
-      <p>Hecho con <span class="heart">❤️</span> por Cristina</p>
-
-      <p>&copy; 2026 Cristina Roda - Portfolio personal</p>
-    </footer>
   </body>
 </html>
 

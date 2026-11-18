@@ -34,6 +34,43 @@
   --header-height: 70px;
 }
 
+
+/* ---------------- MODO OSCURO ---------------- */
+
+body.dark-mode {
+  --primary: #dce8f5; /* Títulos claros */
+  --accent: #5dade2; /* Azul más luminoso */
+  --dark: #ecf0f1; /* Texto principal claro */
+  --grey-dark: #c3d0dc; /* Texto secundario */
+  --grey: #aab8c5; /* Texto de fechas */
+  --grey-light: #34495e; /* Bordes de tarjetas */
+  --light: #161e2c; /* Fondo general */
+  --white: #243447; /* Fondo de tarjetas y header */
+}
+
+/* BOTÓN MODO OSCURO */
+#btnModoOscuro {
+  background-color: transparent; /* Deja ver el fondo del header */
+  border: none; /* Elimina el borde */
+  border-radius: 8px; /* Esquinas redondeadas */
+  padding: var(--spacing-xs); /* Espacio alrededor del icono */
+  cursor: pointer; /* Cursor de mano */
+  margin-left: var(--spacing-sm); /* Separación del menú */
+  transition: background-color 0.3s ease; /* Cambio de color suave */
+}
+#btnModoOscuro:hover {
+  background-color: var(--grey-light); /* Color suave al pasar el ratón */
+}
+#iconoTema {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+body.dark-mode .btn:not(.btn-secondary):hover {
+  color: #161e2c; /* Texto oscuro sobre el fondo claro */
+}
+
+/*   BODY    */
 body {
   font-family: 'Roboto', sans-serif;
   font-weight: var(--font-regular);
@@ -356,6 +393,28 @@ main > .titulo-seccion:first-child {
     transform: scale(1); /* Termina en el tamaño original */
   }
 }
+/* Mantener el footer oscuro como en el diseño original */
+body.dark-mode .footer {
+  background-color: #101722;
+  color: #ffffff;
+}
+
+body.dark-mode .footer-list a {
+  color: #ffffff;
+}
+
+/* Mantener legible el texto de los botones azules */
+body.dark-mode .btn:not(.btn-secondary),
+body.dark-mode form button {
+  color: #ffffff;
+}
+
+/* Color de los campos del formulario */
+body.dark-mode form input,
+body.dark-mode form textarea {
+  color: var(--dark);
+  background-color: var(--light);
+}
 
 /* ----------------------MENÚ HAMBURGUESA-------------------------- */
 .hamburger {
@@ -420,7 +479,10 @@ form legend {
 form fieldset > div {
   margin-bottom: var(--spacing-md); /* Separación de 24px entre campos */
 }
-
+/* SEPARACIÓN DEL PRIMER CAMPO */
+form fieldset > div:first-of-type {
+  margin-top: var(--spacing-sm); /* 16px encima de Nombre */
+}
 /* ETIQUETAS DEL FORMULARIO */
 form label {
   display: block; /* Coloca la etiqueta encima del campo */
