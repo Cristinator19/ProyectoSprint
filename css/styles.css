@@ -578,6 +578,22 @@ form button:hover {
   margin-bottom: var(--spacing-xs); /* Separación inferior de 8px */
 }
 
+
+/* VALORES Y ENFOQUE */
+.about-page .skills {
+  display: grid; /* Organiza las tarjetas en cuadrícula */
+  grid-template-columns: 1fr 1fr; /* Dos columnas del mismo ancho */
+  gap: var(--spacing-md); /* Separación entre tarjetas */
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .about-page .skills {
+    grid-template-columns: 1fr; /* Una columna en móviles */
+  }
+}
+
+
 /* ---------------- DISEÑO RESPONSIVE ---------------- */
 
 /* TABLETS Y MÓVILES */
@@ -597,3 +613,4 @@ form button:hover {
     object-fit: cover; /* Evita deformaciones */
   }
 }
+
