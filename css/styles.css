@@ -439,14 +439,54 @@ body.dark-mode form textarea {
 /*576px ANTES*/
 @media (max-width: 576px) {
   /* Mostrar botón hamburguesa */
+
+/* MENÚ RESPONSIVE */
+@media (max-width: 768px) {
+
   .hamburger {
-    display: flex; /* Hace visible el botón */
+    display: flex; /* Muestra el botón hamburguesa */
   }
 
-  /* Ocultar navegación horizontal */
   #menu {
-    display: none; /* Oculta los enlaces del menú */
+    display: none; /* Oculta el menú inicialmente */
+    position: absolute; /* Posiciona el menú respecto al header */
+    top: var(--header-height); /* Lo coloca debajo del header */
+    left: 0; /* Alinea el menú a la izquierda */
+    width: 100%; /* Ocupa todo el ancho */
+    background-color: var(--white); /* Fondo según el tema */
+    padding: var(--spacing-md); /* Espaciado interior */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Sombra inferior */
   }
+
+  #menu.active {
+    display: block; /* Muestra el menú cuando tiene la clase active */
+  }
+
+  .menu-list {
+    flex-direction: column; /* Coloca los enlaces verticalmente */
+    gap: var(--spacing-md); /* Separación entre enlaces */
+  }
+
+}
+
+/* ANIMACIÓN DEL BOTÓN HAMBURGUESA */
+
+.hamburger span {
+  transition: transform 0.3s ease, opacity 0.3s ease; /* Anima las rayitas */
+}
+
+.hamburger.active span:first-child {
+  transform: translateY(8px) rotate(45deg); /* Primera raya diagonal */
+}
+
+.hamburger.active span:nth-child(2) {
+  opacity: 0; /* Oculta la raya central */
+}
+
+.hamburger.active span:last-child {
+  transform: translateY(-8px) rotate(-45deg); /* Tercera raya diagonal */
+}
+
 }
 
 

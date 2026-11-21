@@ -21,7 +21,7 @@ export const header = `
 
     <!-- Botón hamburguesa -->
     <button class="hamburger" id="hamburger"
-      type="button" aria-label="Menú de navegación">
+      type="button" aria-label="Menú de navegación" aria-expanded="false">
       <span></span>
       <span></span>
       <span></span>
