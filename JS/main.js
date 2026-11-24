@@ -6,6 +6,8 @@ import { header, footer } from "./templates/template.js";
 /* IMPORTAR FUNCIONALIDADES */
 import darkMode from "./utils/darkMode.js";
 import menu from "./utils/menu.js";
+import skillsList from "./utils/skillsList.js";
+
 
 /* SELECCIONAR CONTENEDORES */
 const headerContainer = document.querySelector("#header-container");
@@ -22,3 +24,5 @@ footerContainer.innerHTML = footer;
 /* INICIALIZAR MODO OSCURO */
 darkMode();
 menu();
+skillsList();
+
