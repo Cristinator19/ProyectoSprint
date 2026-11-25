@@ -25,7 +25,7 @@ export default function skillsList() {
       <article class="info-card">
 
         <img
-          class="skill-icon"
+          class="card-icon"
           src="${skill.icon}"
           alt="Icono de ${skill.name}"
         >

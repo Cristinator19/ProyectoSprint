@@ -7,7 +7,7 @@ export const header = `
     <nav aria-label="menu" id="menu" class="nav-links">
       <ul class="menu-list">
         <li><a href="about.html">About</a></li>
-        <li><a href="index.html#skills">Skills</a></li>
+        <li><a href="index.html#skills">Habilidades</a></li>
         <li><a href="index.html#cheatsheets">Cheatsheets</a></li>
         <li><a href="index.html#recursos">Recursos</a></li>
         <li><a href="contacto.html">Contacto</a></li>

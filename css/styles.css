@@ -71,7 +71,7 @@ body.dark-mode .btn:not(.btn-secondary):hover {
 }
 
 /* FONDO BLANCO PARA LOS ICONOS EN MODO OSCURO */
-body.dark-mode .skill-icon {
+body.dark-mode .card-icon {
   background-color: #ffffff;
   padding: 8px;
   border-radius: 8px;
@@ -283,7 +283,7 @@ main > .titulo-seccion:first-child {
   margin-top: 0; /* Elimina el margen superior de los títulos principales */
 }
 
-.skills {
+.cards-container {
   display: flex; /* Coloca las tarjetas en horizontal */
   flex-wrap: wrap; /* Permite que salten de línea si no caben */
   gap: var(--spacing-md); /* Separación de 24px entre tarjetas */
@@ -312,7 +312,7 @@ main > .titulo-seccion:first-child {
 /* ---------------- ELEMENTOS DE SKILLS ---------------- */
 
 /* ICONO DE CADA HABILIDAD */
-.skill-icon {
+.card-icon {
   display: block;
   width: 45px;
   height: 45px;
@@ -349,18 +349,18 @@ main > .titulo-seccion:first-child {
 
 
 /* EFECTO AL PASAR EL RATÓN */
-.skills .info-card:hover {
+.cards-container .info-card:hover {
   transform: translateY(-5px); /* Eleva la tarjeta 5px */
   box-shadow: 0 8px 20px rgba(52, 152, 219, 0.30); /* Intensifica la sombra azul */
 }
 
 /* TARJETAS DENTRO DE HABILIDADES */
-.skills .info-card {
+.cards-container .info-card {
   flex: 1 1 250px; /* Permite crecer, reducirse y partir de 250px de ancho */
 }
 
 /* DESCRIPCIONES DE LAS TARJETAS */
-.skills .info-card p {
+.cards-container .info-card p {
   font-size: 15px; /* Tamaño del texto */
   font-weight: var(--font-regular); /* Grosor normal de 400 */
   color: var(--grey-dark); /* Color gris oscuro */
@@ -373,6 +373,21 @@ main > .titulo-seccion:first-child {
   padding-top: var(--spacing-md); /* Espacio interior superior de 24px */
   scroll-margin-top: var(--header-height); /* Deja espacio al navegar a una sección */
 }
+
+/* ---------------- CHEATSHEETS ---------------- */
+
+.cheatsheet-card {
+  text-decoration: none; /* Elimina el subrayado del enlace */
+  cursor: pointer; /* Muestra el cursor de mano */
+  color: inherit;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
 /*------------------------------ FOOTER------------------------------ */
 .footer {
   background-color: var(--dark); /* Fondo negro */
@@ -741,7 +756,7 @@ form button:hover {
 
 
 /* VALORES Y ENFOQUE */
-.about-page .skills {
+.about-page .cards-container {
   display: grid; /* Organiza las tarjetas en cuadrícula */
   grid-template-columns: 1fr 1fr; /* Dos columnas del mismo ancho */
   gap: var(--spacing-md); /* Separación entre tarjetas */
@@ -749,7 +764,7 @@ form button:hover {
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
-  .about-page .skills {
+  .about-page .cards-container {
     grid-template-columns: 1fr; /* Una columna en móviles */
   }
 }

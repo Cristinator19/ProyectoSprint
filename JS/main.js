@@ -7,6 +7,7 @@ import { header, footer } from "./templates/template.js";
 import darkMode from "./utils/darkMode.js";
 import menu from "./utils/menu.js";
 import skillsList from "./utils/skillsList.js";
+import cheatsheetsList from "./utils/cheatsheetsList.js";
 
 
 /* SELECCIONAR CONTENEDORES */
@@ -25,4 +26,4 @@ footerContainer.innerHTML = footer;
 darkMode();
 menu();
 skillsList();
-
+cheatsheetsList();
