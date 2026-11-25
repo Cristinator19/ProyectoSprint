@@ -70,6 +70,12 @@ body.dark-mode .btn:not(.btn-secondary):hover {
   color: #161e2c; /* Texto oscuro sobre el fondo claro */
 }
 
+/* FONDO BLANCO PARA LOS ICONOS EN MODO OSCURO */
+body.dark-mode .skill-icon {
+  background-color: #ffffff;
+  padding: 8px;
+  border-radius: 8px;
+}
 /*   BODY    */
 body {
   font-family: 'Roboto', sans-serif;

@@ -33,4 +33,21 @@ export default function menu() {
 
   });
 
+  /* CERRAR EL MENÚ AL HACER CLIC FUERA */
+
+  document.addEventListener("click", (event) => {
+
+    // Comprobamos si el clic ha sido fuera del menú y del botón
+    if (
+      !menuNavegacion.contains(event.target) &&
+      !btnHamburguesa.contains(event.target)
+    ) {
+
+      btnHamburguesa.classList.remove("active"); // Quita active del botón
+      menuNavegacion.classList.remove("active"); // Oculta el menú
+      btnHamburguesa.setAttribute("aria-expanded", "false");
+
+    }
+    });
+  
 }

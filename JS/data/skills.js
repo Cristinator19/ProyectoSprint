@@ -4,7 +4,7 @@
 export const skills = [
     {
         name: "Siemens TIA Portal",
-        icon: "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/cpu.svg",
+        icon: "https://cdn.simpleicons.org/siemens",
         state: "dominada",
         level: "Avanzado",
         description: "Programación de PLC Siemens y automatización de maquinaria industrial.",
@@ -20,7 +20,7 @@ export const skills = [
     },
     {
         name: "Schneider / CODESYS",
-        icon: "https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/motherboard.svg",
+        icon: "https://cdn.simpleicons.org/schneiderelectric",
         state: "dominada",
         level: "Avanzado",
         description: "Programación de controladores industriales con lenguajes IEC 61131-3.",
