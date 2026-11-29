@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Cheatsheet JavaScript | Portfolio de Cristina Roda</title>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+
+    <script type="module" src="./js/main.js"></script>
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://res.cloudinary.com/dardl7ht/image/upload/v1793215944/noche.png"
+    />
+  </head>
+
+  <body>
+
+    <!-- HEADER CARGADO DESDE JAVASCRIPT -->
+    <header id="header-container" class="header"></header>
+
+    <main class="cheatsheet-page">
+
+      <div class="cheatsheet-layout">
+
+        <!-- ---------------- MENÚ LATERAL ---------------- -->
+
+        <aside class="cheatsheet-sidebar">
+
+          <nav aria-label="Contenido de la cheatsheet">
+
+            <h2>Contenido</h2>
+
+            <ul>
+              <li><a href="#variables">Variables</a></li>
+              <li><a href="#tipos">Tipos de datos</a></li>
+              <li><a href="#templates">Template Strings</a></li>
+              <li><a href="#comentarios">Comentarios</a></li>
+              <li><a href="#operadores">Operadores</a></li>
+              <li><a href="#control">Estructuras de control</a></li>
+              <li><a href="#funciones">Funciones</a></li>
+              <li><a href="#arrays">Métodos de Array</a></li>
+              <li><a href="#strings">Métodos de String</a></li>
+              <li><a href="#numeros">Métodos de Número</a></li>
+              <li><a href="#modulos">Módulos (ESM)</a></li>
+              <li><a href="#dom">DOM y eventos</a></li>
+              <li><a href="#promesas">Promesas</a></li>
+              <li><a href="#fetch">Fetch / Async-Await</a></li>
+              <li><a href="#date">Fechas (Date)</a></li>
+              <li><a href="#storage">Storage</a></li>
+              <li><a href="#objetos">Objetos y JSON</a></li>
+              <li><a href="#extras">Otros métodos útiles</a></li>
+              <li><a href="#resumen">Buenas prácticas</a></li>
+            </ul>
+
+          </nav>
+
+        </aside>
+
+        <!-- ---------------- CONTENIDO EDUCATIVO ---------------- -->
+
+        <div class="cheatsheet-content">
+
+          <h1 class="titulo-seccion">Cheatsheet JavaScript</h1>
+
+          <p class="descripcion">
+            Guía rápida de JavaScript moderno: variables, tipos,
+            operadores, funciones, arrays, manipulación del DOM,
+            módulos, asincronía, almacenamiento y objetos.
+          </p>
+
+          <!-- VARIABLES -->
+
+          <section id="variables" class="info-card">
+
+            <h2>Variables</h2>
+
+            <p class="descripcion">
+              Permiten almacenar información utilizando var, let y const.
+            </p>
+
+            <pre><code>// var (evitar en JavaScript moderno)
+
+var nombre = "Juan";
+var nombre = "Pedro";
+nombre = "Carlos";
+
+// var tiene ámbito de función, no de bloque
+
+if (true) {
+  var mensaje = "Hola desde var";
+}
+
+console.log(mensaje);
+
+// let: permite reasignar
+
+let edad = 30;
+edad = 35;
+
+// let tiene ámbito de bloque
+
+if (true) {
+  let saludo = "Hola desde let";
+  console.log(saludo);
+}
+
+// const: no permite reasignar
+
+const PI = 3.1416;
+
+// const permite modificar objetos y arrays
+
+const lenguajes = ["HTML", "CSS"];
+lenguajes.push("JavaScript");
+
+const persona = { nombre: "Ana" };
+persona.nombre = "Pedro";</code></pre>
+
+            <ul class="lista-detalles">
+              <li>var permite redeclarar y reasignar variables.</li>
+              <li>let permite reasignar, pero no redeclarar en el mismo ámbito.</li>
+              <li>const impide reasignar la variable.</li>
+              <li>const no convierte los arrays y objetos en inmutables.</li>
+              <li>let y const tienen ámbito de bloque.</li>
+              <li>Utilizar const por defecto y let cuando sea necesario modificar el valor.</li>
+            </ul>
+
+          </section>
+
+          <!-- TIPOS DE DATOS -->
+
+          <section id="tipos" class="info-card">
+
+            <h2>Tipos de datos</h2>
+
+            <p class="descripcion">
+              JavaScript distingue entre valores primitivos y objetos.
+            </p>
+
+            <pre><code>// Tipos primitivos
+
+const texto = "JavaScript";   // string
+const numero = 42;            // number
+const activo = true;          // boolean
+let indefinido;               // undefined
+const vacio = null;           // null
+const simbolo = Symbol("id"); // symbol
+const grande = BigInt(100);   // bigint
+
+// Objetos, arrays y funciones
+
+const persona = { nombre: "Ana", edad: 25 };
+const frutas = ["Manzana", "Pera"];
+
+function saludar(nombre) {
+  return `Hola ${nombre}`;
+}
+
+// Copia de valores primitivos
+
+let a = 5;
+let b = a;
+
+b = 10;
+
+console.log(a); // 5
+
+// Copia de referencias
+
+const objeto1 = { nombre: "Juan" };
+const objeto2 = objeto1;
+
+objeto2.nombre = "Pedro";
+
+console.log(objeto1.nombre); // Pedro
+
+// Comprobar tipos
+
+typeof "Hola";       // string
+typeof 42;           // number
+typeof true;         // boolean
+typeof undefined;    // undefined
+typeof null;         // object
+typeof [];           // object
+
+Array.isArray([]);   // true</code></pre>
+
+            <ul class="lista-detalles">
+              <li>Los tipos primitivos se copian por valor.</li>
+              <li>Al asignar un objeto se copia su referencia.</li>
+              <li>typeof permite comprobar el tipo de un valor.</li>
+              <li>typeof null devuelve object por razones históricas.</li>
+              <li>Array.isArray() permite comprobar si un valor es un array.</li>
+            </ul>
+
+          </section>
+
+          <!-- TEMPLATE STRINGS -->
+
+          <section id="templates" class="info-card">
+
+            <h2>Template Strings</h2>
+
+            <p class="descripcion">
+              Permiten crear cadenas de texto utilizando comillas
+              invertidas, interpolar variables y escribir varias líneas.
+            </p>
+
+            <pre><code>const nombre = "Juan";
+const edad = 30;
+
+// Interpolación
+
+console.log(`Hola, soy ${nombre} y tengo ${edad} años.`);
+
+// Expresiones
+
+const precio = 100;
+const iva = 0.21;
+
+console.log(`Total: ${precio * (1 + iva)} euros`);
+
+// Texto multilínea
+
+const mensaje = `
+  Primera línea
+  Segunda línea
+`;
+
+// Generación de HTML
+
+const tarjeta = `
+  &lt;article class="info-card"&gt;
+    &lt;h3&gt;${nombre}&lt;/h3&gt;
+    &lt;p&gt;Edad: ${edad}&lt;/p&gt;
+  &lt;/article&gt;
+`;</code></pre>
+
+            <ul class="lista-detalles">
+              <li>Utilizan comillas invertidas.</li>
+              <li>Permiten introducir variables mediante ${variable}.</li>
+              <li>Permiten evaluar expresiones dentro del texto.</li>
+              <li>Son útiles para generar contenido HTML dinámicamente.</li>
+            </ul>
+
+          </section>
+
+          <!-- COMENTARIOS -->
+
+          <section id="comentarios" class="info-card">
+
+            <h2>Comentarios</h2>
+
+            <p class="descripcion">
+              Permiten documentar el código sin afectar a su ejecución.
+            </p>
+
+            <pre><code>// Comentario de una línea
+
+console.log("Hola");
+
+/*
+  Comentario
+  de varias líneas
+*/
+
+// Documentación JSDoc
+
+/**
+ * Devuelve un saludo personalizado.
+ * @param {string} nombre
+ * @returns {string}
+ */
+
+function saludar(nombre) {
+  return `Hola, ${nombre}`;
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>// permite comentar una línea.</li>
+              <li>/* ... */ permite comentar varias líneas.</li>
+              <li>JSDoc permite documentar funciones y parámetros.</li>
+            </ul>
+
+          </section>
+
+          <!-- OPERADORES -->
+
+          <section id="operadores" class="info-card">
+
+            <h2>Operadores</h2>
+
+            <p class="descripcion">
+              Permiten realizar operaciones matemáticas, comparaciones,
+              asignaciones y comprobaciones lógicas.
+            </p>
+
+            <pre><code>// Operadores aritméticos
+
+5 + 3;    // Suma
+10 - 4;   // Resta
+3 * 4;    // Multiplicación
+20 / 4;   // División
+10 % 3;   // Resto
+2 ** 3;   // Potencia
+
+// Operadores de asignación
+
+let puntos = 10;
+
+puntos += 5;
+puntos -= 2;
+puntos *= 2;
+puntos /= 2;
+
+// Incremento y decremento
+
+puntos++;
+puntos--;
+
+// Comparación
+
+5 == "5";     // true
+5 === "5";    // false
+5 !== "5";    // true
+5 &gt; 3;        // true
+5 &lt; 3;        // false
+5 &gt;= 5;       // true
+5 &lt;= 5;       // true
+
+// Operadores lógicos
+
+true &amp;&amp; false;  // AND
+true || false;  // OR
+!true;          // NOT
+
+// Operador ternario
+
+const edad = 18;
+
+const acceso = edad &gt;= 18
+  ? "Permitido"
+  : "Denegado";
+
+// Nullish coalescing
+
+const nombre = null;
+
+console.log(nombre ?? "Anónimo");
+
+// Optional chaining
+
+const usuario = {
+  direccion: {
+    ciudad: "Madrid"
+  }
+};
+
+console.log(usuario.direccion?.ciudad);
+console.log(usuario.contacto?.telefono);</code></pre>
+
+            <ul class="lista-detalles">
+              <li>=== compara valor y tipo sin conversión implícita.</li>
+              <li>!== comprueba desigualdad estricta.</li>
+              <li>&amp;&amp; representa la operación lógica AND.</li>
+              <li>|| representa la operación lógica OR.</li>
+              <li>! niega un valor lógico.</li>
+              <li>El operador ternario permite expresar condiciones sencillas.</li>
+              <li>?? utiliza un valor alternativo si el original es null o undefined.</li>
+              <li>?. permite acceder a propiedades de forma segura ante null o undefined.</li>
+            </ul>
+
+          </section>
+
+          <!-- ESTRUCTURAS DE CONTROL -->
+
+          <section id="control" class="info-card">
+
+            <h2>Estructuras de control</h2>
+
+            <p class="descripcion">
+              Permiten controlar el flujo de ejecución mediante
+              condiciones, bucles y otras instrucciones.
+            </p>
+
+            <pre><code>// if / else if / else
+
+const nota = 8;
+
+if (nota &gt;= 9) {
+  console.log("Sobresaliente");
+} else if (nota &gt;= 5) {
+  console.log("Aprobado");
+} else {
+  console.log("Suspenso");
+}
+
+// switch
+
+const dia = "Lunes";
+
+switch (dia) {
+
+  case "Lunes":
+    console.log("Inicio de semana");
+    break;
+
+  case "Viernes":
+    console.log("Fin de semana");
+    break;
+
+  default:
+    console.log("Día normal");
+}
+
+// for
+
+for (let i = 0; i &lt; 5; i++) {
+  console.log(i);
+}
+
+// while
+
+let contador = 0;
+
+while (contador &lt; 3) {
+  contador++;
+}
+
+// do...while
+
+let intentos = 0;
+
+do {
+  intentos++;
+} while (intentos &lt; 3);
+
+// for...of: valores de un array
+
+const frutas = ["Manzana", "Pera"];
+
+for (const fruta of frutas) {
+  console.log(fruta);
+}
+
+// for...in: propiedades enumerables
+
+const persona = { nombre: "Ana", edad: 25 };
+
+for (const clave in persona) {
+  console.log(clave, persona[clave]);
+}
+
+// break y continue
+
+for (let i = 0; i &lt; 5; i++) {
+
+  if (i === 2) continue;
+
+  if (i === 4) break;
+
+  console.log(i);
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>if ejecuta código cuando se cumple una condición.</li>
+              <li>else if permite evaluar condiciones adicionales.</li>
+              <li>switch permite evaluar diferentes casos.</li>
+              <li>for permite repetir instrucciones.</li>
+              <li>while repite mientras se cumple una condición.</li>
+              <li>do...while ejecuta el bloque al menos una vez.</li>
+              <li>for...of recorre valores de elementos iterables.</li>
+              <li>for...in recorre propiedades enumerables.</li>
+              <li>break termina el bucle.</li>
+              <li>continue pasa a la siguiente iteración.</li>
+              <li>return finaliza una función y puede devolver un valor.</li>
+            </ul>
+
+          </section>
+
+          <!-- FUNCIONES -->
+
+          <section id="funciones" class="info-card">
+
+            <h2>Funciones</h2>
+
+            <p class="descripcion">
+              Permiten agrupar instrucciones reutilizables,
+              recibir parámetros y devolver resultados.
+            </p>
+
+            <pre><code>// Función declarada
+
+function saludar(nombre) {
+  return `Hola, ${nombre}`;
+}
+
+// Función expresada
+
+const despedir = function (nombre) {
+  return `Adiós, ${nombre}`;
+};
+
+// Arrow function
+
+const sumar = (a, b) =&gt; a + b;
+
+// Arrow function con bloque
+
+const multiplicar = (a, b) =&gt; {
+
+  const resultado = a * b;
+
+  return resultado;
+};
+
+// Parámetros por defecto
+
+function saludarPersona(nombre = "Anónimo") {
+  return `Hola, ${nombre}`;
+}
+
+// Función de orden superior
+
+function operar(a, b, operacion) {
+  return operacion(a, b);
+}
+
+operar(4, 2, (x, y) =&gt; x * y);
+
+// Recursividad
+
+function cuentaRegresiva(n) {
+
+  if (n &lt;= 0) {
+    return;
+  }
+
+  console.log(n);
+
+  cuentaRegresiva(n - 1);
+}
+
+// Parámetros rest
+
+function sumarTodos(...numeros) {
+  return numeros.reduce((acc, n) =&gt; acc + n, 0);
+}
+
+sumarTodos(1, 2, 3, 4); // 10</code></pre>
+
+            <ul class="lista-detalles">
+              <li>function permite declarar funciones.</li>
+              <li>return devuelve un resultado y termina la ejecución.</li>
+              <li>Las arrow functions utilizan una sintaxis más corta.</li>
+              <li>Las arrow functions no tienen su propio this.</li>
+              <li>Una función de orden superior recibe o devuelve otras funciones.</li>
+              <li>Los parámetros por defecto se utilizan cuando no se proporciona un argumento o es undefined.</li>
+              <li>La recursividad permite que una función se llame a sí misma.</li>
+            </ul>
+
+          </section>
+
+          <!-- MÉTODOS DE ARRAY -->
+
+          <section id="arrays" class="info-card">
+
+            <h2>Métodos de Array</h2>
+
+            <p class="descripcion">
+              Permiten recorrer, buscar, transformar, añadir
+              y eliminar elementos de un array.
+            </p>
+
+            <pre><code>// Métodos que modifican el array original
+
+const numeros = [1, 2, 3];
+
+numeros.push(4);       // Añadir al final
+numeros.pop();         // Eliminar el último
+numeros.shift();       // Eliminar el primero
+numeros.unshift(0);    // Añadir al principio
+
+numeros.splice(1, 1, 99);
+
+numeros.reverse();
+
+numeros.sort((a, b) =&gt; a - b);
+
+// Métodos que no modifican el array original
+
+const valores = [1, 2, 3, 4, 5];
+
+// map: transformar
+
+const cuadrados = valores.map(n =&gt; n ** 2);
+
+// filter: filtrar
+
+const pares = valores.filter(n =&gt; n % 2 === 0);
+
+// reduce: acumular
+
+const suma = valores.reduce((acc, n) =&gt; acc + n, 0);
+
+// find: buscar el primer elemento
+
+const encontrado = valores.find(n =&gt; n &gt; 3);
+
+// some: comprobar si alguno cumple
+
+const hayPares = valores.some(n =&gt; n % 2 === 0);
+
+// every: comprobar si todos cumplen
+
+const positivos = valores.every(n =&gt; n &gt; 0);
+
+// Otros métodos
+
+valores.includes(3);
+valores.indexOf(3);
+valores.slice(1, 3);
+valores.concat([6, 7]);
+valores.join(" - ");
+
+// forEach: recorrer
+
+valores.forEach(n =&gt; console.log(n));
+
+// Copiar un array
+
+const copia = [...valores];</code></pre>
+
+            <h3>Ejemplo: generar tarjetas dinámicamente</h3>
+
+            <pre><code>const skillsDominadas = skills.filter(
+  skill =&gt; skill.state === "dominada"
+);
+
+const tarjetas = skillsDominadas.map(skill =&gt; {
+
+  return `
+    &lt;article class="info-card"&gt;
+      &lt;h3&gt;${skill.name}&lt;/h3&gt;
+      &lt;p&gt;${skill.description}&lt;/p&gt;
+    &lt;/article&gt;
+  `;
+
+});
+
+contenedorSkills.innerHTML = tarjetas.join("");</code></pre>
+
+            <ul class="lista-detalles">
+              <li>push y pop trabajan sobre el final del array.</li>
+              <li>shift y unshift trabajan sobre el principio.</li>
+              <li>splice modifica elementos del array original.</li>
+              <li>sort ordena los elementos y modifica el array.</li>
+              <li>map genera un nuevo array transformando sus elementos.</li>
+              <li>filter genera un nuevo array con los elementos que cumplen una condición.</li>
+              <li>reduce acumula los valores en un único resultado.</li>
+              <li>find devuelve el primer elemento que cumple una condición o undefined.</li>
+              <li>some comprueba si al menos un elemento cumple la condición.</li>
+              <li>every comprueba si todos los elementos cumplen la condición.</li>
+              <li>includes comprueba si existe un valor.</li>
+              <li>slice devuelve una porción del array sin modificarlo.</li>
+              <li>join convierte los elementos en una cadena de texto.</li>
+              <li>forEach ejecuta una función para cada elemento.</li>
+            </ul>
+
+          </section>
+
+          <!-- MÉTODOS DE STRING -->
+
+          <section id="strings" class="info-card">
+
+            <h2>Métodos de String</h2>
+
+            <p class="descripcion">
+              Permiten transformar, buscar, dividir y modificar
+              cadenas de texto mediante la creación de nuevas cadenas.
+            </p>
+
+            <pre><code>const texto = "JavaScript es genial";
+
+// Transformaciones
+
+texto.toUpperCase();
+texto.toLowerCase();
+
+"  Hola  ".trim();
+
+texto.replace("genial", "increíble");
+
+// Extraer fragmentos
+
+texto.slice(0, 10);
+texto.substring(0, 10);
+
+// Convertir en array
+
+texto.split(" ");
+
+// Concatenar y repetir
+
+"Hola".concat(" ", "mundo");
+
+"Hola ".repeat(3);
+
+// Buscar texto
+
+texto.indexOf("JavaScript");
+texto.lastIndexOf("es");
+
+texto.includes("JavaScript");
+
+texto.startsWith("JavaScript");
+texto.endsWith("genial");
+
+// Longitud
+
+console.log(texto.length);
+
+// Acceder a un carácter
+
+console.log(texto[0]);
+
+// Sustituir todas las coincidencias
+
+"Hola Hola".replaceAll("Hola", "Adiós");</code></pre>
+
+            <ul class="lista-detalles">
+              <li>toUpperCase convierte el texto a mayúsculas.</li>
+              <li>toLowerCase convierte el texto a minúsculas.</li>
+              <li>trim elimina espacios al principio y al final.</li>
+              <li>replace sustituye una coincidencia de texto cuando se usa una cadena como patrón.</li>
+              <li>replaceAll sustituye todas las coincidencias.</li>
+              <li>slice y substring extraen fragmentos de una cadena.</li>
+              <li>split convierte una cadena en un array.</li>
+              <li>includes comprueba si contiene un texto.</li>
+              <li>startsWith y endsWith comprueban el inicio y el final.</li>
+              <li>length devuelve la longitud de la cadena.</li>
+            </ul>
+
+          </section>
+
+          <!-- MÉTODOS DE NÚMERO -->
+
+          <section id="numeros" class="info-card">
+
+            <h2>Métodos de Número</h2>
+
+            <p class="descripcion">
+              Permiten convertir, formatear y realizar
+              operaciones matemáticas con números.
+            </p>
+
+            <pre><code>const numero = 42.5678;
+
+// Formato
+
+numero.toFixed(2);       // "42.57"
+numero.toPrecision(4);   // "42.57"
+numero.toString();
+
+// Conversión
+
+Number("25");
+Number.parseInt("42.9");
+Number.parseFloat("42.567");
+
+// Comprobaciones
+
+Number.isInteger(42);
+Number.isNaN("Hola" * 3);
+Number.isFinite(100);
+
+// Math
+
+Math.round(4.6);     // 5
+Math.floor(4.9);     // 4
+Math.ceil(4.1);      // 5
+Math.trunc(4.9);     // 4
+
+Math.random();
+
+Math.max(10, 20, 30);
+Math.min(10, 20, 30);
+
+Math.pow(2, 3);
+Math.sqrt(25);
+Math.abs(-42);
+
+// Número aleatorio entre 1 y 10
+
+const aleatorio = Math.floor(Math.random() * 10) + 1;
+
+// Redondear y volver a convertir en número
+
+const precio = 19.999;
+const redondeado = Number(precio.toFixed(2));
+
+console.log(redondeado + 1); // 21</code></pre>
+
+            <ul class="lista-detalles">
+              <li>toFixed devuelve una cadena con el número de decimales indicado.</li>
+              <li>Number convierte un valor en número.</li>
+              <li>parseInt convierte una cadena en un entero.</li>
+              <li>parseFloat convierte una cadena en un número decimal.</li>
+              <li>Math.round redondea al entero más próximo.</li>
+              <li>Math.floor redondea hacia abajo.</li>
+              <li>Math.ceil redondea hacia arriba.</li>
+              <li>Math.trunc elimina la parte decimal.</li>
+              <li>Math.random genera un valor aleatorio entre 0 incluido y 1 excluido.</li>
+            </ul>
+
+          </section>
+
+          <!-- MÓDULOS -->
+
+          <section id="modulos" class="info-card">
+
+            <h2>Módulos (ESM)</h2>
+
+            <p class="descripcion">
+              Permiten dividir el código JavaScript en archivos
+              independientes y reutilizar sus funcionalidades.
+            </p>
+
+            <pre><code>// Archivo utils.js
+
+export const saludar = nombre =&gt; `Hola, ${nombre}`;
+
+export const PI = 3.1416;
+
+// Exportación por defecto
+
+export default function iniciar() {
+  console.log("Iniciando aplicación");
+}
+
+// Archivo main.js
+
+import iniciar from "./utils.js";
+
+import { saludar, PI } from "./utils.js";
+
+iniciar();
+
+console.log(saludar("Ana"));
+
+// Importar todo
+
+import * as utils from "./utils.js";
+
+console.log(utils.PI);
+
+// Importar con otro nombre
+
+import { saludar as saludo } from "./utils.js";</code></pre>
+
+            <h3>Cargar módulos desde HTML</h3>
+
+            <pre><code>&lt;script type="module" src="./js/main.js"&gt;&lt;/script&gt;</code></pre>
+
+            <ul class="lista-detalles">
+              <li>export permite compartir variables y funciones.</li>
+              <li>export default establece la exportación por defecto.</li>
+              <li>import permite incorporar elementos de otros módulos.</li>
+              <li>Un archivo puede tener varias exportaciones nombradas.</li>
+              <li>Un archivo solo puede tener una exportación por defecto.</li>
+              <li>type="module" permite utilizar módulos ES en el navegador.</li>
+              <li>Los módulos facilitan la organización y reutilización del código.</li>
+            </ul>
+
+          </section>
+
+          <!-- DOM Y EVENTOS -->
+
+          <section id="dom" class="info-card">
+
+            <h2>DOM y eventos</h2>
+
+            <p class="descripcion">
+              El DOM representa la estructura HTML y permite
+              modificar los elementos de una página mediante JavaScript.
+            </p>
+
+            <pre><code>// Seleccionar elementos
+
+const titulo = document.getElementById("titulo");
+
+const tarjeta = document.querySelector(".info-card");
+
+const tarjetas = document.querySelectorAll(".info-card");
+
+// Modificar contenido
+
+titulo.textContent = "Nuevo título";
+
+titulo.innerHTML = "&lt;strong&gt;Nuevo título&lt;/strong&gt;";
+
+// Modificar atributos
+
+titulo.setAttribute("data-id", "123");
+
+titulo.getAttribute("data-id");
+
+titulo.removeAttribute("data-id");
+
+// Modificar estilos
+
+titulo.style.color = "red";
+
+// Manipular clases
+
+titulo.classList.add("destacado");
+
+titulo.classList.remove("destacado");
+
+titulo.classList.toggle("activo");
+
+titulo.classList.contains("activo");
+
+// Crear elementos
+
+const parrafo = document.createElement("p");
+
+parrafo.textContent = "Nuevo párrafo";
+
+document.body.appendChild(parrafo);
+
+// Insertar HTML
+
+const contenedor = document.querySelector("#contenedor");
+
+contenedor.insertAdjacentHTML(
+  "beforeend",
+  "&lt;p&gt;Nuevo contenido&lt;/p&gt;"
+);
+
+// Eliminar elementos
+
+parrafo.remove();
+
+// Eventos
+
+const boton = document.querySelector("#boton");
+
+boton.addEventListener("click", () =&gt; {
+  console.log("Botón pulsado");
+});
+
+// Objeto event
+
+boton.addEventListener("click", event =&gt; {
+  console.log(event.target);
+});
+
+// Evitar el comportamiento predeterminado
+
+const formulario = document.querySelector("form");
+
+formulario.addEventListener("submit", event =&gt; {
+  event.preventDefault();
+});
+
+// Navegación por el DOM
+
+console.log(tarjeta.parentElement);
+console.log(tarjeta.children);
+console.log(tarjeta.nextElementSibling);</code></pre>
+
+            <ul class="lista-detalles">
+              <li>getElementById selecciona un elemento por su identificador.</li>
+              <li>querySelector devuelve el primer elemento que coincide con un selector.</li>
+              <li>querySelectorAll devuelve todos los elementos coincidentes.</li>
+              <li>textContent modifica el contenido textual.</li>
+              <li>innerHTML interpreta el contenido como HTML.</li>
+              <li>classList permite añadir, eliminar y alternar clases.</li>
+              <li>createElement crea un elemento HTML.</li>
+              <li>appendChild inserta un elemento dentro de otro.</li>
+              <li>addEventListener permite escuchar eventos.</li>
+              <li>preventDefault evita el comportamiento predeterminado del evento cuando es cancelable.</li>
+              <li>Utilizar textContent para datos externos que no deban interpretarse como HTML.</li>
+            </ul>
+
+          </section>
+
+          <!-- PROMESAS -->
+
+          <section id="promesas" class="info-card">
+
+            <h2>Promesas</h2>
+
+            <p class="descripcion">
+              Representan el resultado futuro de una operación
+              asíncrona que puede completarse correctamente o fallar.
+            </p>
+
+            <pre><code>// Crear una promesa
+
+const promesa = new Promise((resolve, reject) =&gt; {
+
+  const correcto = true;
+
+  if (correcto) {
+    resolve("Operación correcta");
+  } else {
+    reject(new Error("Error en la operación"));
+  }
+
+});
+
+// Consumir una promesa
+
+promesa
+  .then(resultado =&gt; {
+    console.log(resultado);
+  })
+  .catch(error =&gt; {
+    console.error(error);
+  })
+  .finally(() =&gt; {
+    console.log("Operación finalizada");
+  });
+
+// Resolver varias promesas
+
+const p1 = Promise.resolve("Primera");
+const p2 = Promise.resolve("Segunda");
+
+Promise.all([p1, p2])
+  .then(resultados =&gt; console.log(resultados));
+
+// Primera promesa que se establece
+
+Promise.race([p1, p2])
+  .then(resultado =&gt; console.log(resultado));
+
+// Esperar todos los resultados, incluidos errores
+
+Promise.allSettled([p1, p2])
+  .then(resultados =&gt; console.log(resultados));</code></pre>
+
+            <ul class="lista-detalles">
+              <li>Pending: la promesa está pendiente.</li>
+              <li>Fulfilled: la promesa se ha cumplido.</li>
+              <li>Rejected: la promesa ha sido rechazada.</li>
+              <li>resolve permite resolver una promesa.</li>
+              <li>reject permite rechazar una promesa.</li>
+              <li>then procesa el resultado correcto.</li>
+              <li>catch gestiona los errores.</li>
+              <li>finally se ejecuta al finalizar, tanto si hay éxito como error.</li>
+              <li>Promise.all espera a que todas las promesas se cumplan.</li>
+              <li>Promise.race devuelve una promesa que adopta el resultado de la primera que se establece.</li>
+              <li>Promise.allSettled espera todas las promesas, aunque alguna falle.</li>
+            </ul>
+
+          </section>
+
+          <!-- FETCH Y ASYNC/AWAIT -->
+
+          <section id="fetch" class="info-card">
+
+            <h2>Fetch / Async-Await</h2>
+
+            <p class="descripcion">
+              Permiten realizar peticiones HTTP, consumir APIs
+              y gestionar operaciones asíncronas.
+            </p>
+
+            <pre><code>// Fetch utilizando then
+
+fetch("https://jsonplaceholder.typicode.com/posts/1")
+
+  .then(respuesta =&gt; {
+
+    if (!respuesta.ok) {
+      throw new Error(`HTTP ${respuesta.status}`);
+    }
+
+    return respuesta.json();
+
+  })
+
+  .then(datos =&gt; {
+    console.log(datos);
+  })
+
+  .catch(error =&gt; {
+    console.error(error);
+  });
+
+// Petición POST
+
+fetch("https://jsonplaceholder.typicode.com/posts", {
+
+  method: "POST",
+
+  headers: {
+    "Content-Type": "application/json"
+  },
+
+  body: JSON.stringify({
+    title: "Nuevo",
+    body: "Texto"
+  })
+
+})
+
+  .then(respuesta =&gt; {
+
+    if (!respuesta.ok) {
+      throw new Error(`HTTP ${respuesta.status}`);
+    }
+
+    return respuesta.json();
+
+  })
+
+  .then(console.log)
+
+  .catch(console.error);
+
+// Async / Await
+
+async function obtenerPokemon(id) {
+
+  try {
+
+    const respuesta = await fetch(
+      `https://pokeapi.co/api/v2/pokemon/${id}`
+    );
+
+    if (!respuesta.ok) {
+      throw new Error(`HTTP ${respuesta.status}`);
+    }
+
+    const datos = await respuesta.json();
+
+    return datos;
+
+  } catch (error) {
+
+    console.error(error);
+
+  } finally {
+
+    console.log("Petición finalizada");
+
+  }
+
+}</code></pre>
+
+            <h3>Ejemplo: cargar una lista de Pokémon</h3>
+
+            <pre><code>async function cargarPokemon() {
+
+  const respuesta = await fetch(
+    "https://pokeapi.co/api/v2/pokemon?limit=10"
+  );
+
+  if (!respuesta.ok) {
+    throw new Error(`HTTP ${respuesta.status}`);
+  }
+
+  const datos = await respuesta.json();
+
+  const fichas = await Promise.all(
+
+    datos.results.map(async pokemon =&gt; {
+
+      const respuestaFicha = await fetch(pokemon.url);
+
+      if (!respuestaFicha.ok) {
+        throw new Error("Error al cargar Pokémon");
+      }
+
+      return respuestaFicha.json();
+
+    })
+
+  );
+
+  return fichas;
+
+}
+
+cargarPokemon()
+  .then(console.log)
+  .catch(console.error);</code></pre>
+
+            <ul class="lista-detalles">
+              <li>fetch realiza una petición HTTP y devuelve una promesa.</li>
+              <li>response.ok indica si la respuesta tiene un estado HTTP satisfactorio.</li>
+              <li>response.status devuelve el código HTTP.</li>
+              <li>response.json() devuelve una promesa con los datos interpretados.</li>
+              <li>GET permite solicitar información.</li>
+              <li>POST permite enviar información.</li>
+              <li>async declara una función que devuelve una promesa.</li>
+              <li>await espera el resultado de una operación asíncrona.</li>
+              <li>try permite ejecutar código susceptible de producir errores.</li>
+              <li>catch captura errores.</li>
+              <li>finally se ejecuta al finalizar el bloque try/catch.</li>
+              <li>fetch no rechaza automáticamente por errores HTTP como 404 o 500.</li>
+              <li>await no bloquea toda la página, sino la ejecución de la función asíncrona.</li>
+            </ul>
+
+          </section>
+
+          <!-- FECHAS -->
+
+          <section id="date" class="info-card">
+
+            <h2>Fechas (Date)</h2>
+
+            <p class="descripcion">
+              Permiten crear, consultar, modificar y formatear
+              fechas y horas.
+            </p>
+
+            <pre><code>// Crear fechas
+
+const ahora = new Date();
+
+const fecha = new Date(2026, 10, 25, 10, 30, 0);
+
+const desdeISO = new Date("2026-11-25T10:30:00");
+
+// Obtener información
+
+ahora.getFullYear();
+ahora.getMonth();
+ahora.getDate();
+ahora.getDay();
+ahora.getHours();
+ahora.getMinutes();
+ahora.getSeconds();
+ahora.getTime();
+
+// Modificar fecha
+
+ahora.setFullYear(2030);
+ahora.setMonth(11);
+ahora.setDate(25);
+
+// Formatear
+
+ahora.toISOString();
+
+ahora.toLocaleDateString("es-ES");
+
+ahora.toLocaleTimeString("es-ES");
+
+// Formato personalizado
+
+const opciones = {
+
+  year: "numeric",
+  month: "long",
+  day: "numeric"
+
+};
+
+ahora.toLocaleDateString("es-ES", opciones);
+
+// Timestamp actual
+
+Date.now();</code></pre>
+
+            <ul class="lista-detalles">
+              <li>new Date() obtiene la fecha y hora actuales.</li>
+              <li>Los meses se numeran del 0 al 11.</li>
+              <li>getDate devuelve el día del mes.</li>
+              <li>getDay devuelve el día de la semana, comenzando por domingo.</li>
+              <li>getTime devuelve los milisegundos desde el inicio de la época Unix.</li>
+              <li>toISOString devuelve la fecha en formato ISO y zona UTC.</li>
+              <li>toLocaleDateString permite adaptar la fecha al idioma.</li>
+            </ul>
+
+          </section>
+
+          <!-- STORAGE -->
+
+          <section id="storage" class="info-card">
+
+            <h2>Storage</h2>
+
+            <p class="descripcion">
+              Permite almacenar información en el navegador
+              mediante localStorage, sessionStorage y cookies.
+            </p>
+
+            <pre><code>// localStorage
+
+localStorage.setItem("nombre", "Juan");
+
+const nombre = localStorage.getItem("nombre");
+
+localStorage.removeItem("nombre");
+
+localStorage.clear();
+
+// Guardar objetos
+
+const config = {
+  tema: "oscuro",
+  version: 1
+};
+
+localStorage.setItem(
+  "config",
+  JSON.stringify(config)
+);
+
+// Recuperar objetos
+
+const configGuardada = JSON.parse(
+  localStorage.getItem("config")
+);
+
+// sessionStorage
+
+sessionStorage.setItem("usuario", "Ana");
+
+sessionStorage.getItem("usuario");
+
+sessionStorage.removeItem("usuario");
+
+sessionStorage.clear();
+
+// Cookies
+
+document.cookie =
+  "idioma=es; expires=Tue, 31 Dec 2030 23:59:59 GMT; path=/";</code></pre>
+
+            <h3>Ejemplo: persistencia del modo oscuro</h3>
+
+            <pre><code>// Guardar preferencia
+
+localStorage.setItem("theme", "dark");
+
+// Recuperar preferencia
+
+const temaGuardado = localStorage.getItem("theme");
+
+if (temaGuardado === "dark") {
+
+  document.body.classList.add("dark-mode");
+
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>localStorage conserva datos entre sesiones del navegador.</li>
+              <li>sessionStorage conserva datos durante la sesión de la pestaña.</li>
+              <li>setItem guarda un valor.</li>
+              <li>getItem recupera un valor.</li>
+              <li>removeItem elimina una entrada concreta.</li>
+              <li>clear elimina todas las entradas de ese almacenamiento.</li>
+              <li>Storage almacena cadenas de texto.</li>
+              <li>JSON.stringify permite convertir objetos en texto.</li>
+              <li>JSON.parse permite recuperar los datos representados en JSON.</li>
+              <li>No se deben guardar contraseñas ni información sensible en localStorage.</li>
+            </ul>
+
+          </section>
+
+          <!-- OBJETOS Y JSON -->
+
+          <section id="objetos" class="info-card">
+
+            <h2>Objetos y JSON</h2>
+
+            <p class="descripcion">
+              Permiten representar información estructurada mediante
+              propiedades, valores y métodos.
+            </p>
+
+            <pre><code>// Crear un objeto
+
+const persona = {
+
+  nombre: "Juan",
+  edad: 30,
+
+  saludar() {
+    return `Hola, soy ${this.nombre}`;
+  }
+
+};
+
+// Acceder a propiedades
+
+persona.nombre;
+persona["edad"];
+
+// Modificar
+
+persona.edad = 31;
+
+// Añadir
+
+persona.ciudad = "Madrid";
+
+// Eliminar
+
+delete persona.ciudad;
+
+// Recorrer propiedades
+
+for (const clave in persona) {
+
+  console.log(clave, persona[clave]);
+
+}
+
+// Métodos de Object
+
+Object.keys(persona);
+
+Object.values(persona);
+
+Object.entries(persona);
+
+// Copiar objetos
+
+const copia = Object.assign({}, persona);
+
+// Spread
+
+const personaActualizada = {
+  ...persona,
+  edad: 32
+};
+
+// Desestructuración
+
+const { nombre, edad } = persona;
+
+// Bloquear cambios directos
+
+Object.freeze(persona);
+
+// JSON
+
+const datos = {
+  nombre: "Ana",
+  edad: 25
+};
+
+const json = JSON.stringify(datos);
+
+const objeto = JSON.parse(json);</code></pre>
+
+            <ul class="lista-detalles">
+              <li>Los objetos almacenan propiedades mediante pares clave-valor.</li>
+              <li>Object.keys devuelve un array con las claves propias enumerables.</li>
+              <li>Object.values devuelve un array con sus valores.</li>
+              <li>Object.entries devuelve un array de pares clave-valor.</li>
+              <li>Object.assign permite copiar propiedades entre objetos.</li>
+              <li>Spread permite realizar copias superficiales.</li>
+              <li>La desestructuración permite extraer propiedades.</li>
+              <li>Object.freeze bloquea cambios directos, pero no congela automáticamente objetos anidados.</li>
+              <li>JSON.stringify convierte datos compatibles en texto JSON.</li>
+              <li>JSON.parse interpreta una cadena JSON.</li>
+            </ul>
+
+          </section>
+
+          <!-- OTROS MÉTODOS ÚTILES -->
+
+          <section id="extras" class="info-card">
+
+            <h2>Otros métodos útiles</h2>
+
+            <p class="descripcion">
+              Colecciones, expresiones regulares, parámetros URL,
+              internacionalización, depuración y temporizadores.
+            </p>
+
+            <pre><code>// Map
+
+const mapa = new Map();
+
+mapa.set("nombre", "Juan");
+
+mapa.get("nombre");
+
+mapa.has("nombre");
+
+mapa.delete("nombre");
+
+// Set
+
+const conjunto = new Set([1, 2, 2, 3]);
+
+conjunto.add(4);
+
+conjunto.has(3);
+
+conjunto.delete(2);
+
+// Eliminar duplicados
+
+const numeros = [1, 2, 2, 3];
+
+const unicos = [...new Set(numeros)];
+
+// URLSearchParams
+
+const params = new URLSearchParams(
+  "?nombre=Juan&amp;edad=30"
+);
+
+params.get("nombre");
+
+params.set("ciudad", "Madrid");
+
+params.toString();
+
+// Expresiones regulares
+
+const regex = /\d+/g;
+
+"Mi número es 123".match(regex);
+
+// Formato internacional
+
+new Intl.NumberFormat("es-ES").format(1234567.89);
+
+// Depuración
+
+console.log("Información");
+
+console.error("Error");
+
+console.warn("Advertencia");
+
+console.table([
+  { nombre: "Juan", edad: 30 },
+  { nombre: "Ana", edad: 25 }
+]);
+
+// Temporizador
+
+const timer = setTimeout(() =&gt; {
+
+  console.log("Han pasado 2 segundos");
+
+}, 2000);
+
+// Cancelar temporizador
+
+clearTimeout(timer);
+
+// Intervalo
+
+const intervalo = setInterval(() =&gt; {
+
+  console.log("Ha pasado un segundo");
+
+}, 1000);
+
+// Cancelar intervalo
+
+setTimeout(() =&gt; {
+
+  clearInterval(intervalo);
+
+}, 5000);</code></pre>
+
+            <ul class="lista-detalles">
+              <li>Map permite almacenar pares clave-valor.</li>
+              <li>Set permite almacenar valores únicos.</li>
+              <li>URLSearchParams permite gestionar parámetros de una URL.</li>
+              <li>RegExp permite realizar búsquedas mediante patrones.</li>
+              <li>Intl permite adaptar formatos a diferentes idiomas y regiones.</li>
+              <li>console permite visualizar información para depurar código.</li>
+              <li>setTimeout programa una ejecución después de un tiempo.</li>
+              <li>clearTimeout cancela un temporizador pendiente.</li>
+              <li>setInterval programa ejecuciones repetidas.</li>
+              <li>clearInterval cancela un intervalo.</li>
+            </ul>
+
+          </section>
+
+          <!-- BUENAS PRÁCTICAS -->
+
+          <section id="resumen" class="info-card">
+
+            <h2>Resumen y buenas prácticas</h2>
+
+            <p class="descripcion">
+              Recomendaciones para escribir código JavaScript
+              moderno, organizado y mantenible.
+            </p>
+
+            <ul class="lista-detalles">
+              <li>Utilizar const por defecto y let cuando sea necesario reasignar.</li>
+              <li>Evitar var en código moderno.</li>
+              <li>Utilizar comparaciones estrictas mediante === y !==.</li>
+              <li>Crear funciones pequeñas y reutilizables.</li>
+              <li>Utilizar nombres descriptivos para variables y funciones.</li>
+              <li>Separar los datos de la lógica de presentación.</li>
+              <li>Organizar el código mediante módulos.</li>
+              <li>Evitar modificar arrays y objetos cuando no sea necesario.</li>
+              <li>Utilizar map, filter y reduce para transformar datos.</li>
+              <li>Utilizar addEventListener para gestionar eventos.</li>
+              <li>Comprobar que los elementos del DOM existen antes de utilizarlos.</li>
+              <li>Gestionar errores mediante try, catch y finally.</li>
+              <li>Comprobar response.ok en las peticiones fetch.</li>
+              <li>Evitar introducir datos externos directamente mediante innerHTML.</li>
+              <li>No almacenar información sensible en localStorage.</li>
+              <li>Eliminar código duplicado y funcionalidades innecesarias.</li>
+            </ul>
+
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER CARGADO DESDE JAVASCRIPT -->
+    <footer id="footer-container" class="footer"></footer>
+
+  </body>
+</html>

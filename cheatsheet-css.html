@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Cheatsheet CSS3 | Portfolio de Cristina Roda</title>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+
+    <script type="module" src="./js/main.js"></script>
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://res.cloudinary.com/dardl7ht/image/upload/v1793215944/noche.png"
+    />
+  </head>
+
+  <body>
+
+    <!-- HEADER CARGADO DESDE JAVASCRIPT -->
+    <header id="header-container" class="header"></header>
+
+    <main class="cheatsheet-page">
+
+      <div class="cheatsheet-layout">
+
+        <!-- ---------------- MENÚ LATERAL ---------------- -->
+
+        <aside class="cheatsheet-sidebar">
+
+          <nav aria-label="Contenido de la cheatsheet">
+
+            <h2>Contenido</h2>
+
+            <ul>
+              <li><a href="#selectores">Selectores</a></li>
+              <li><a href="#texto">Propiedades de texto</a></li>
+              <li><a href="#colores">Colores y fondos</a></li>
+              <li><a href="#box">Box model</a></li>
+              <li><a href="#display">Display y Position</a></li>
+              <li><a href="#flex">Flexbox</a></li>
+              <li><a href="#grid">CSS Grid</a></li>
+              <li><a href="#transiciones">Transformaciones y transiciones</a></li>
+              <li><a href="#animaciones">Animaciones</a></li>
+              <li><a href="#media">Media queries</a></li>
+            </ul>
+
+          </nav>
+
+        </aside>
+
+        <!-- ---------------- CONTENIDO EDUCATIVO ---------------- -->
+
+        <div class="cheatsheet-content">
+
+          <!-- TÍTULO PRINCIPAL -->
+
+          <h1 class="titulo-seccion">Cheatsheet CSS3</h1>
+
+          <p class="descripcion">
+            Guía rápida de referencia de CSS moderno para diseñar
+            páginas web atractivas, adaptables y accesibles.
+          </p>
+
+          <!-- SELECTORES -->
+
+          <section id="selectores" class="info-card">
+
+            <h2>Selectores</h2>
+
+            <p class="descripcion">
+              Permiten seleccionar elementos HTML para aplicarles estilos
+              mediante etiquetas, clases, identificadores, atributos,
+              pseudoclases y pseudoelementos.
+            </p>
+
+            <pre><code>/* Selectores básicos */
+
+* {
+  box-sizing: border-box;
+}
+
+h1 {
+  font-size: 2rem;
+}
+
+.destacado {
+  font-weight: 700;
+}
+
+#encabezado {
+  text-align: center;
+}
+
+/* Selectores de atributos */
+
+input[type="text"] {
+  border: 1px solid #ccc;
+}
+
+/* Contiene una cadena */
+a[href*="github"] {
+  color: #333;
+}
+
+/* Comienza por una cadena */
+img[src^="https"] {
+  border: 2px solid green;
+}
+
+/* Termina en una cadena */
+a[href$=".pdf"] {
+  color: red;
+}
+
+/* Combinadores */
+
+/* Descendiente */
+article p {
+  line-height: 1.6;
+}
+
+/* Hijo directo */
+nav &gt; ul {
+  list-style: none;
+}
+
+/* Hermano inmediatamente posterior */
+h2 + p {
+  margin-top: 0;
+}
+
+/* Hermanos posteriores */
+h2 ~ p {
+  color: #666;
+}
+
+/* Pseudoclases */
+
+a:hover {
+  text-decoration: underline;
+}
+
+input:focus {
+  outline: 2px solid #3498db;
+}
+
+li:first-child {
+  font-weight: 700;
+}
+
+li:last-child {
+  color: blue;
+}
+
+tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+/* Pseudoelementos */
+
+p::first-line {
+  font-weight: 700;
+}
+
+.lista-detalles li::marker {
+  content: "▸ ";
+  color: #3498db;
+}
+
+.destacado::before {
+  content: "Importante: ";
+}
+
+::selection {
+  background: #ffda73;
+  color: #282828;
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>* selecciona todos los elementos.</li>
+              <li>Las etiquetas seleccionan elementos por su nombre.</li>
+              <li>El punto selecciona elementos mediante clases.</li>
+              <li>La almohadilla selecciona un identificador.</li>
+              <li>Los selectores de atributos filtran elementos por sus atributos.</li>
+              <li>Los combinadores relacionan diferentes elementos HTML.</li>
+              <li>Las pseudoclases seleccionan estados o condiciones de un elemento.</li>
+              <li>Los pseudoelementos permiten estilizar partes concretas de un elemento.</li>
+              <li>Es recomendable utilizar clases para los estilos reutilizables.</li>
+              <li>Priorizar selectores sencillos facilita el mantenimiento.</li>
+            </ul>
+
+          </section>
+
+          <!-- PROPIEDADES DE TEXTO -->
+
+          <section id="texto" class="info-card">
+
+            <h2>Propiedades de texto</h2>
+
+            <p class="descripcion">
+              Permiten controlar la tipografía, el tamaño, el formato,
+              la alineación y el espaciado del contenido textual.
+            </p>
+
+            <pre><code>/* Tipografía */
+
+.texto {
+  font-family: "Roboto", Arial, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.6;
+
+  color: #282828;
+  text-align: left;
+  letter-spacing: 0.01em;
+  word-spacing: 2px;
+}
+
+/* Formato del texto */
+
+.titulo {
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.enlace {
+  text-decoration: none;
+}
+
+.subrayado {
+  text-decoration: underline;
+}
+
+.cursiva {
+  font-style: italic;
+}
+
+/* Tipografía responsive */
+
+.titulo-responsive {
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* Texto truncado */
+
+.truncado {
+  width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>font-family establece la familia tipográfica.</li>
+              <li>font-size define el tamaño del texto.</li>
+              <li>font-weight establece el grosor de la fuente.</li>
+              <li>font-style permite aplicar cursiva.</li>
+              <li>line-height controla la altura de las líneas.</li>
+              <li>text-align establece la alineación horizontal.</li>
+              <li>letter-spacing controla la separación entre caracteres.</li>
+              <li>word-spacing controla la separación entre palabras.</li>
+              <li>text-transform permite transformar mayúsculas y minúsculas.</li>
+              <li>text-decoration permite subrayar o tachar texto.</li>
+              <li>clamp() establece un valor mínimo, preferido y máximo.</li>
+              <li>text-overflow: ellipsis permite mostrar puntos suspensivos cuando el texto no cabe.</li>
+            </ul>
+
+          </section>
+
+          <!-- COLORES Y FONDOS -->
+
+          <section id="colores" class="info-card">
+
+            <h2>Colores y fondos</h2>
+
+            <p class="descripcion">
+              Permiten personalizar los colores, fondos, imágenes,
+              degradados, transparencias y variables reutilizables.
+            </p>
+
+            <pre><code>/* Formatos de color */
+
+.hexadecimal {
+  color: #3498db;
+}
+
+.rgb {
+  color: rgb(52, 152, 219);
+}
+
+.rgba {
+  background-color: rgba(52, 152, 219, 0.5);
+}
+
+.hsl {
+  color: hsl(204, 70%, 53%);
+}
+
+/* Color de fondo */
+
+.tarjeta {
+  background-color: #ffffff;
+  color: #282828;
+}
+
+/* Imagen de fondo */
+
+.hero {
+  background-image: url("imagen.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+/* Degradado lineal */
+
+.banner {
+  background: linear-gradient(
+    135deg,
+    #2c3e50,
+    #3498db
+  );
+}
+
+/* Degradado radial */
+
+.circulo {
+  background: radial-gradient(
+    circle,
+    #ffffff,
+    #3498db
+  );
+}
+
+/* Transparencia */
+
+.transparente {
+  opacity: 0.5;
+}
+
+/* Variables CSS */
+
+:root {
+  --primary: #2c3e50;
+  --accent: #3498db;
+  --white: #ffffff;
+  --spacing-md: 24px;
+}
+
+.btn {
+  color: var(--white);
+  background-color: var(--accent);
+  padding: var(--spacing-md);
+}
+
+/* Variables para el modo oscuro */
+
+body.dark-mode {
+  --primary: #dce8f5;
+  --white: #243447;
+  --accent: #5dade2;
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>HEX, RGB y HSL son diferentes formatos para definir colores.</li>
+              <li>RGBA permite controlar la transparencia de un color.</li>
+              <li>background-color establece el color de fondo.</li>
+              <li>background-image permite incorporar imágenes de fondo.</li>
+              <li>background-size: cover cubre todo el espacio disponible.</li>
+              <li>background-size: contain muestra la imagen completa.</li>
+              <li>background-position controla la posición de la imagen.</li>
+              <li>linear-gradient crea degradados lineales.</li>
+              <li>radial-gradient crea degradados radiales.</li>
+              <li>opacity modifica la opacidad del elemento completo.</li>
+              <li>:root permite definir variables CSS globales.</li>
+              <li>var() recupera el valor de una variable CSS.</li>
+              <li>Las variables facilitan la implementación del modo oscuro.</li>
+            </ul>
+
+          </section>
+
+          <!-- BOX MODEL -->
+
+          <section id="box" class="info-card">
+
+            <h2>Box model</h2>
+
+            <p class="descripcion">
+              El modelo de caja define las dimensiones y el espacio
+              que ocupa cada elemento HTML mediante el contenido,
+              el padding, el borde y el margen.
+            </p>
+
+            <pre><code>/* Modelo de caja */
+
+* {
+  box-sizing: border-box;
+}
+
+.card {
+  width: 300px;
+  max-width: 100%;
+  min-height: 150px;
+
+  padding: 20px;
+  margin: 20px auto;
+
+  border: 1px solid #cccccc;
+  border-radius: 10px;
+
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Dimensiones adaptables */
+
+.contenedor {
+  width: min(520px, 100%);
+}
+
+/* Márgenes y padding individuales */
+
+.elemento {
+  margin-top: 20px;
+  margin-bottom: 20px;
+
+  padding-top: 10px;
+  padding-right: 20px;
+  padding-bottom: 10px;
+  padding-left: 20px;
+}
+
+/* Forma abreviada */
+
+.elemento {
+  padding: 10px 20px;
+  margin: 10px 20px 30px 40px;
+}
+
+/* Desbordamiento */
+
+.contenido {
+  overflow: hidden;
+}
+
+.scroll {
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+/* Outline */
+
+.input:focus {
+  outline: 2px solid #3498db;
+  outline-offset: 2px;
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>width y height establecen las dimensiones.</li>
+              <li>min-width y max-width limitan el ancho.</li>
+              <li>min-height y max-height limitan la altura.</li>
+              <li>padding establece el espacio interior.</li>
+              <li>border define el borde del elemento.</li>
+              <li>margin establece el espacio exterior.</li>
+              <li>margin: auto permite centrar horizontalmente determinados elementos.</li>
+              <li>border-radius redondea las esquinas.</li>
+              <li>box-sizing: border-box incluye el padding y el borde en las dimensiones declaradas.</li>
+              <li>box-shadow añade una sombra al elemento.</li>
+              <li>overflow controla el contenido que supera las dimensiones disponibles.</li>
+              <li>outline dibuja un contorno sin ocupar espacio en el layout.</li>
+            </ul>
+
+          </section>
+
+          <!-- DISPLAY Y POSITION -->
+
+          <section id="display" class="info-card">
+
+            <h2>Display y Position</h2>
+
+            <p class="descripcion">
+              Controlan cómo se muestran los elementos y cómo se
+              posicionan dentro de la página.
+            </p>
+
+            <pre><code>/* Display */
+
+.bloque {
+  display: block;
+}
+
+.en-linea {
+  display: inline;
+}
+
+.en-linea-bloque {
+  display: inline-block;
+}
+
+.oculto {
+  display: none;
+}
+
+.invisible {
+  visibility: hidden;
+}
+
+/* Posicionamiento estático */
+
+.elemento {
+  position: static;
+}
+
+/* Posicionamiento relativo */
+
+.padre {
+  position: relative;
+}
+
+/* Posicionamiento absoluto */
+
+.hijo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+/* Posicionamiento fijo */
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+/* Posicionamiento sticky */
+
+.cheatsheet-sidebar {
+  position: sticky;
+  top: 90px;
+}
+
+/* Superposición de elementos */
+
+.modal {
+  position: fixed;
+  z-index: 2000;
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>display: block ocupa normalmente todo el ancho disponible.</li>
+              <li>display: inline ocupa el espacio necesario para su contenido.</li>
+              <li>display: inline-block permite establecer dimensiones manteniendo el comportamiento en línea.</li>
+              <li>display: none oculta el elemento y elimina su espacio.</li>
+              <li>visibility: hidden oculta el elemento conservando su espacio.</li>
+              <li>position: static es el posicionamiento predeterminado.</li>
+              <li>position: relative permite desplazar un elemento respecto a su posición original.</li>
+              <li>position: absolute posiciona un elemento respecto a su bloque contenedor de referencia.</li>
+              <li>position: fixed fija normalmente un elemento respecto a la ventana.</li>
+              <li>position: sticky mantiene un elemento visible al desplazarse, dentro de los límites de su contenedor.</li>
+              <li>top, right, bottom y left establecen desplazamientos.</li>
+              <li>z-index controla el orden de superposición dentro de un contexto de apilamiento.</li>
+            </ul>
+
+          </section>
+
+          <!-- FLEXBOX -->
+
+          <section id="flex" class="info-card">
+
+            <h2>Flexbox</h2>
+
+            <p class="descripcion">
+              Sistema de distribución unidimensional que permite
+              organizar, alinear y distribuir elementos en filas
+              o columnas de manera flexible.
+            </p>
+
+            <pre><code>/* Contenedor horizontal */
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* Contenedor vertical */
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Centrar horizontal y verticalmente */
+
+.centrado {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Permitir saltos de línea */
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* Distribución de los elementos */
+
+.info-card {
+  flex: 1 1 240px;
+}
+
+/* Propiedades individuales */
+
+.item {
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 240px;
+}
+
+/* Alineación individual */
+
+.item-especial {
+  align-self: flex-end;
+}
+
+/* Orden de los elementos */
+
+.primero {
+  order: -1;
+}
+
+/* Empujar un elemento a la derecha */
+
+.push-right {
+  margin-left: auto;
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>display: flex activa Flexbox.</li>
+              <li>flex-direction define la dirección del eje principal.</li>
+              <li>justify-content alinea los elementos en el eje principal.</li>
+              <li>align-items alinea los elementos en el eje transversal.</li>
+              <li>flex-wrap permite distribuir elementos en varias líneas.</li>
+              <li>gap establece la separación entre elementos.</li>
+              <li>flex-grow determina cuánto puede crecer un elemento.</li>
+              <li>flex-shrink determina cuánto puede reducirse.</li>
+              <li>flex-basis establece su tamaño inicial en el eje principal.</li>
+              <li>flex combina grow, shrink y basis.</li>
+              <li>align-self permite modificar la alineación individual.</li>
+              <li>order modifica el orden visual, pero no el orden del documento.</li>
+              <li>Flexbox es especialmente útil para menús, tarjetas y alineaciones.</li>
+            </ul>
+
+          </section>
+
+          <!-- CSS GRID -->
+
+          <section id="grid" class="info-card">
+
+            <h2>CSS Grid</h2>
+
+            <p class="descripcion">
+              Sistema de distribución bidimensional que permite
+              organizar elementos simultáneamente en filas y columnas.
+            </p>
+
+            <pre><code>/* Cuadrícula de tres columnas */
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+}
+
+/* Repetición de columnas */
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Cuadrícula responsive */
+
+.galeria {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+/* Menú lateral y contenido */
+
+.cheatsheet-layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Filas y columnas */
+
+.contenedor {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 100px 200px;
+}
+
+/* Ocupar varias columnas */
+
+.item-grande {
+  grid-column: span 2;
+}
+
+/* Ocupar varias filas */
+
+.item-alto {
+  grid-row: span 2;
+}
+
+/* Distribución mediante áreas */
+
+.layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+}
+
+.header {
+  grid-area: header;
+}
+
+.sidebar {
+  grid-area: sidebar;
+}
+
+.main {
+  grid-area: main;
+}
+
+.footer {
+  grid-area: footer;
+}
+
+/* Centrado dentro de las celdas */
+
+.centrado {
+  display: grid;
+  place-items: center;
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>display: grid activa CSS Grid.</li>
+              <li>grid-template-columns define las columnas.</li>
+              <li>grid-template-rows define las filas.</li>
+              <li>fr representa una fracción del espacio disponible.</li>
+              <li>repeat() permite repetir filas o columnas.</li>
+              <li>minmax() establece un tamaño mínimo y máximo.</li>
+              <li>auto-fit adapta la cantidad de columnas y colapsa las pistas vacías.</li>
+              <li>gap establece la separación entre filas y columnas.</li>
+              <li>grid-column permite controlar la posición y extensión horizontal.</li>
+              <li>grid-row permite controlar la posición y extensión vertical.</li>
+              <li>grid-template-areas permite definir áreas con nombres.</li>
+              <li>place-items combina align-items y justify-items.</li>
+              <li>Grid es especialmente útil para galerías y estructuras de página.</li>
+            </ul>
+
+          </section>
+
+          <!-- TRANSFORMACIONES Y TRANSICIONES -->
+
+          <section id="transiciones" class="info-card">
+
+            <h2>Transformaciones y transiciones</h2>
+
+            <p class="descripcion">
+              Permiten transformar elementos y suavizar los cambios
+              entre diferentes estados sin necesidad de JavaScript.
+            </p>
+
+            <pre><code>/* Desplazamiento */
+
+.desplazamiento {
+  transform: translateX(20px);
+}
+
+/* Escalado */
+
+.escala {
+  transform: scale(1.1);
+}
+
+/* Rotación */
+
+.rotacion {
+  transform: rotate(15deg);
+}
+
+/* Inclinación */
+
+.inclinacion {
+  transform: skewX(10deg);
+}
+
+/* Combinar transformaciones */
+
+.combinado {
+  transform: translateY(-5px) scale(1.05);
+}
+
+/* Transición de color */
+
+.btn {
+  background-color: #3498db;
+  transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #2c3e50;
+}
+
+/* Transición de varias propiedades */
+
+.info-card {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.info-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Propiedades individuales */
+
+.elemento {
+  transition-property: opacity;
+  transition-duration: 0.3s;
+  transition-timing-function: ease-in-out;
+  transition-delay: 0.1s;
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>transform permite modificar visualmente un elemento.</li>
+              <li>translate desplaza el elemento.</li>
+              <li>scale modifica su escala.</li>
+              <li>rotate aplica una rotación.</li>
+              <li>skew inclina el elemento.</li>
+              <li>transition suaviza los cambios entre estados.</li>
+              <li>transition-property indica qué propiedad se anima.</li>
+              <li>transition-duration establece la duración.</li>
+              <li>transition-delay establece el retraso inicial.</li>
+              <li>transition-timing-function controla la evolución de la velocidad.</li>
+              <li>ease, linear, ease-in y ease-out son funciones de temporización.</li>
+              <li>Es preferible animar transform y opacity cuando sea posible.</li>
+            </ul>
+
+          </section>
+
+          <!-- ANIMACIONES -->
+
+          <section id="animaciones" class="info-card">
+
+            <h2>Animaciones</h2>
+
+            <p class="descripcion">
+              Permiten crear secuencias de movimiento y cambios
+              visuales utilizando fotogramas clave sin JavaScript.
+            </p>
+
+            <pre><code>/* Animación de aparición */
+
+@keyframes fadeUp {
+
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+.aparece {
+  animation: fadeUp 0.35s ease-out both;
+}
+
+/* Animación mediante porcentajes */
+
+@keyframes pulso {
+
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.1);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+
+}
+
+.pulso {
+  animation: pulso 2s ease-in-out infinite;
+}
+
+/* Animación de rotación */
+
+@keyframes girar {
+
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
+
+.spinner {
+  animation: girar 1s linear infinite;
+}
+
+/* Propiedades individuales */
+
+.elemento {
+  animation-name: fadeUp;
+  animation-duration: 1s;
+  animation-delay: 0.2s;
+  animation-timing-function: ease;
+  animation-iteration-count: 1;
+  animation-direction: normal;
+  animation-fill-mode: both;
+}
+
+/* Pausar una animación */
+
+.elemento:hover {
+  animation-play-state: paused;
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .aparece,
+  .pulso,
+  .spinner,
+  .elemento {
+    animation: none;
+    transition: none;
+  }
+
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>@keyframes define las diferentes etapas de una animación.</li>
+              <li>from y to representan el inicio y el final.</li>
+              <li>Los porcentajes permiten definir etapas intermedias.</li>
+              <li>animation-name identifica la animación.</li>
+              <li>animation-duration establece su duración.</li>
+              <li>animation-delay establece el retraso inicial.</li>
+              <li>animation-iteration-count define el número de repeticiones.</li>
+              <li>infinite repite la animación indefinidamente.</li>
+              <li>animation-direction controla la dirección de reproducción.</li>
+              <li>animation-fill-mode controla los estilos antes y después de la animación.</li>
+              <li>animation-play-state permite pausar o reanudar la animación.</li>
+              <li>prefers-reduced-motion permite respetar las preferencias de accesibilidad del usuario.</li>
+            </ul>
+
+          </section>
+
+          <!-- MEDIA QUERIES -->
+
+          <section id="media" class="info-card">
+
+            <h2>Media queries</h2>
+
+            <p class="descripcion">
+              Permiten adaptar el diseño de una página web
+              según el tamaño de la pantalla, las características
+              del dispositivo y las preferencias del usuario.
+            </p>
+
+            <pre><code>/* Mobile First */
+
+/* Estilos iniciales para móviles */
+
+.contenedor {
+  padding: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* Tablets */
+
+@media (min-width: 768px) {
+
+  .contenedor {
+    padding: 24px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+/* Ordenadores */
+
+@media (min-width: 1024px) {
+
+  .contenedor {
+    padding: 32px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+}
+
+/* Desktop First */
+
+/* Ocultar el menú lateral en móviles */
+
+@media (max-width: 768px) {
+
+  .cheatsheet-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cheatsheet-sidebar {
+    display: none;
+  }
+
+}
+
+/* Orientación horizontal */
+
+@media (orientation: landscape) {
+
+  .imagen {
+    max-height: 400px;
+  }
+
+}
+
+/* Preferencia de modo oscuro */
+
+@media (prefers-color-scheme: dark) {
+
+  :root {
+    color-scheme: dark;
+  }
+
+}
+
+/* Preferencia de movimiento reducido */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .elemento-animado {
+    animation: none;
+    transition: none;
+  }
+
+}
+
+/* Tipografía adaptable sin media queries */
+
+.titulo {
+  font-size: clamp(1.5rem, 4vw, 3rem);
+}</code></pre>
+
+            <ul class="lista-detalles">
+              <li>@media permite aplicar estilos bajo determinadas condiciones.</li>
+              <li>min-width aplica estilos a partir de un ancho mínimo.</li>
+              <li>max-width aplica estilos hasta un ancho máximo.</li>
+              <li>Mobile First parte de un diseño móvil y lo amplía para pantallas mayores.</li>
+              <li>Desktop First parte del diseño de escritorio y lo adapta a pantallas menores.</li>
+              <li>Los breakpoints deben elegirse según las necesidades del contenido.</li>
+              <li>orientation permite adaptar estilos a la orientación de la pantalla.</li>
+              <li>prefers-color-scheme detecta la preferencia de tema del usuario.</li>
+              <li>prefers-reduced-motion detecta la preferencia de movimiento reducido.</li>
+              <li>clamp() permite establecer valores adaptables con límites mínimos y máximos.</li>
+              <li>Es importante comprobar el diseño en diferentes tamaños de pantalla.</li>
+            </ul>
+
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <!-- FOOTER CARGADO DESDE JAVASCRIPT -->
+    <footer id="footer-container" class="footer"></footer>
+
+  </body>
+</html>
