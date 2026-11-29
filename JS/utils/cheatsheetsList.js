@@ -1,6 +1,7 @@
 /* ---------------- MOSTRAR CHEATSHEETS ---------------- */
 
 import { cheatsheets } from "../data/cheatsheets.js";
+import loadIcons from "./loadIcons.js";
 
 export default function cheatsheetsList() {
 
@@ -21,7 +22,8 @@ export default function cheatsheetsList() {
         <img
           class="card-icon"
           src="${cheatsheet.icon}"
-          alt="Icono de ${cheatsheet.name}"
+          alt=""
+          data-fallback="${cheatsheet.fallbackIcon || ''}"
         >
 
         <h3>${cheatsheet.name}</h3>
@@ -36,4 +38,5 @@ export default function cheatsheetsList() {
   // Insertamos las tarjetas en el HTML
   contenedorCheatsheets.innerHTML = tarjetas.join("");
 
+  loadIcons(contenedorCheatsheets);
 }

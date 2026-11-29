@@ -790,3 +790,98 @@ form button:hover {
   }
 }
 
+/* ---------------- PÁGINAS DE CHEATSHEETS ---------------- */
+
+.cheatsheet-layout {
+  display: grid; /* Distribuye el menú y el contenido en columnas */
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: var(--spacing-md);
+  align-items: start;
+}
+
+/* ---------------- MENÚ LATERAL DE CHEATSHEETS ---------------- */
+
+.cheatsheet-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + var(--spacing-md));
+  background-color: var(--white);
+  border: 1px solid var(--grey-light);
+  border-radius: 10px;
+  padding: var(--spacing-md);
+  max-height: calc(100vh - var(--header-height) - 48px);
+  overflow-y: auto;
+}
+
+.cheatsheet-sidebar h2 {
+  font-size: 20px;
+  font-weight: var(--font-bold);
+  color: var(--primary);
+  margin-bottom: var(--spacing-sm);
+}
+
+.cheatsheet-sidebar li {
+  margin-bottom: var(--spacing-xs);
+}
+
+.cheatsheet-sidebar a {
+  display: block;
+  padding: var(--spacing-xs);
+  color: var(--grey-dark);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.cheatsheet-sidebar a:hover {
+  background-color: var(--grey-light);
+  color: var(--accent);
+}
+
+/* ---------------- CONTENIDO DE CHEATSHEETS ---------------- */
+
+.cheatsheet-content section {
+  scroll-margin-top: calc(var(--header-height) + var(--spacing-md));
+}
+
+.cheatsheet-content h2 {
+  font-size: 24px;
+  font-weight: var(--font-bold);
+  color: var(--accent);
+  margin-bottom: var(--spacing-sm);
+}
+
+/* ---------------- BLOQUES DE CÓDIGO ---------------- */
+
+.cheatsheet-content pre {
+  background-color: #1e293b;
+  color: #e2e8f0;
+  padding: var(--spacing-sm);
+  border-radius: 8px;
+  margin-bottom: var(--spacing-md);
+  overflow-x: auto;
+  line-height: 1.6;
+}
+
+.cheatsheet-content code {
+  font-family: Consolas, monospace;
+  font-size: 14px;
+}
+
+.cheatsheet-content li::marker {
+  content: "▸  ";
+  color: var(--accent);
+}
+
+/* CHEATSHEETS EN DISPOSITIVOS MÓVILES */
+
+@media (max-width: 768px) {
+
+  .cheatsheet-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .cheatsheet-sidebar {
+    display: none;
+  }
+
+}

@@ -2,6 +2,7 @@
 /* ---------------- MOSTRAR HABILIDADES ---------------- */
 
 import { skills } from "../data/skills.js";
+import loadIcons from "./loadIcons.js";
 
 export default function skillsList() {
 
@@ -27,8 +28,9 @@ export default function skillsList() {
         <img
           class="card-icon"
           src="${skill.icon}"
-          alt="Icono de ${skill.name}"
-        >
+          alt=""
+          data-fallback="${skill.fallbackIcon || ''}"
+          >
 
         <h3>${skill.name}</h3>
 
@@ -49,5 +51,7 @@ export default function skillsList() {
 
   // Insertamos todas las tarjetas en el HTML
   contenedorSkills.innerHTML = tarjetas.join("");
+
+  loadIcons(contenedorSkills);
 
 }

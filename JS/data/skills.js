@@ -5,6 +5,7 @@ export const skills = [
     {
         name: "Siemens TIA Portal",
         icon: "https://cdn.simpleicons.org/siemens",
+        fallbackIcon: "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/siemens.svg",
         state: "dominada",
         level: "Avanzado",
         description: "Programación de PLC Siemens y automatización de maquinaria industrial.",
@@ -21,6 +22,7 @@ export const skills = [
     {
         name: "Schneider / CODESYS",
         icon: "https://cdn.simpleicons.org/schneiderelectric",
+        fallbackIcon: "https://cdn.jsdelivr.net/npm/simple-icons@v16/icons/schneiderelectric.svg",
         state: "dominada",
         level: "Avanzado",
         description: "Programación de controladores industriales con lenguajes IEC 61131-3.",
@@ -37,6 +39,7 @@ export const skills = [
     {
         name: "HTML5",
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
+        fallbackIcon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg",
         state: "dominada",
         level: "Intermedio",
         description: "Creación de páginas web con estructuras semánticas y formularios.",
@@ -45,6 +48,7 @@ export const skills = [
     {
         name: "CSS3",
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
+        fallbackIcon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg",
         state: "dominada",
         level: "Intermedio",
         description: "Diseño responsive, estilos visuales, transiciones y animaciones.",
@@ -53,6 +57,7 @@ export const skills = [
     {
         name: "JavaScript",
         icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
+        fallbackIcon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg",
         state: "dominada",
         level: "Intermedio",
         description: "Programación de funcionalidades interactivas y manipulación del DOM.",

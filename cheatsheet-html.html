@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <title>Cheatsheet HTML5 | Portfolio de Cristina Roda</title>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/styles.css" />
+
+    <script type="module" src="./js/main.js"></script>
+
+    <link rel="icon" type="image/png"
+        href="https://res.cloudinary.com/dardl7ht/image/upload/v1793215944/noche.png" />
+</head>
+
+<body>
+
+    <!-- HEADER CARGADO DESDE JAVASCRIPT -->
+    <header id="header-container" class="header"></header>
+
+    <main class="cheatsheet-page">
+
+        <div class="cheatsheet-layout">
+            <!-- ---------------- MENÚ LATERAL ---------------- -->
+
+            <aside class="cheatsheet-sidebar">
+
+                <nav aria-label="Contenido de la cheatsheet">
+
+                    <h2>Contenido</h2>
+
+                    <ul>
+                        <li><a href="#estructura">Estructura básica</a></li>
+                        <li><a href="#meta">Metaetiquetas</a></li>
+                        <li><a href="#texto">Encabezados y texto</a></li>
+                        <li><a href="#enlaces">Enlaces y navegación</a></li>
+                        <li><a href="#listas">Listas</a></li>
+                        <li><a href="#multimedia">Imágenes y multimedia</a></li>
+                        <li><a href="#tablas">Tablas</a></li>
+                        <li><a href="#formularios">Formularios</a></li>
+                        <li><a href="#semantica">HTML semántico</a></li>
+                        <li><a href="#atributos">Atributos globales</a></li>
+                        <li><a href="#accesibilidad">Accesibilidad</a></li>
+                        <li><a href="#buenas-practicas">Buenas prácticas</a></li>
+                    </ul>
+
+                </nav>
+
+            </aside>
+
+            <!-- ---------------- CONTENIDO EDUCATIVO ---------------- -->
+
+            <div class="cheatsheet-content">
+                <!-- TÍTULO PRINCIPAL -->
+                <h1 class="titulo-seccion">Cheatsheet HTML5</h1>
+
+                <p class="descripcion">
+                    Guía rápida de referencia de HTML5 para crear páginas web
+                    modernas, semánticas y accesibles.
+                </p>
+
+                <!-- ESTRUCTURA BÁSICA -->
+
+                <section id="estructura" class="info-card">
+
+                    <h2>Estructura básica</h2>
+
+                    <p class="descripcion">
+                        Estructura mínima de un documento HTML5.
+                    </p>
+
+                    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="es"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Mi página web&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hola mundo&lt;/h1&gt;
+    &lt;p&gt;Mi primera página web.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>DOCTYPE declara el tipo de documento.</li>
+                        <li>html es el elemento raíz del documento.</li>
+                        <li>head contiene la configuración y los metadatos.</li>
+                        <li>body contiene el contenido visible de la página.</li>
+                        <li>lang indica el idioma del documento.</li>
+                    </ul>
+
+                </section>
+
+                <!-- METAETIQUETAS -->
+
+                <section id="meta" class="info-card">
+
+                    <h2>Metaetiquetas</h2>
+
+                    <p class="descripcion">
+                        Proporcionan información sobre el documento
+                        a los navegadores y motores de búsqueda.
+                    </p>
+
+                    <pre><code>&lt;!-- Codificación de caracteres --&gt;
+&lt;meta charset="UTF-8"&gt;
+
+&lt;!-- Diseño responsive --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+&lt;!-- Descripción para SEO --&gt;
+&lt;meta name="description" content="Descripción de la página"&gt;
+
+&lt;!-- Autor del documento --&gt;
+&lt;meta name="author" content="Cristina Roda"&gt;
+
+&lt;!-- Icono de la página --&gt;
+&lt;link rel="icon" href="./img/favicon.png"&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>charset establece la codificación de caracteres.</li>
+                        <li>viewport facilita la adaptación a dispositivos móviles.</li>
+                        <li>description describe el contenido de la página.</li>
+                        <li>author identifica al autor del documento.</li>
+                    </ul>
+
+                </section>
+
+                <!-- ENCABEZADOS Y TEXTO -->
+
+                <section id="texto" class="info-card">
+
+                    <h2>Encabezados y texto</h2>
+
+                    <p class="descripcion">
+                        Etiquetas utilizadas para organizar y dar significado
+                        al contenido textual.
+                    </p>
+
+                    <pre><code>&lt;!-- Encabezados --&gt;
+&lt;h1&gt;Título principal&lt;/h1&gt;
+&lt;h2&gt;Título de sección&lt;/h2&gt;
+&lt;h3&gt;Subtítulo&lt;/h3&gt;
+&lt;h4&gt;Encabezado de nivel 4&lt;/h4&gt;
+&lt;h5&gt;Encabezado de nivel 5&lt;/h5&gt;
+&lt;h6&gt;Encabezado de nivel 6&lt;/h6&gt;
+
+&lt;!-- Texto --&gt;
+&lt;p&gt;Párrafo de texto&lt;/p&gt;
+&lt;strong&gt;Texto importante&lt;/strong&gt;
+&lt;em&gt;Texto enfatizado&lt;/em&gt;
+&lt;mark&gt;Texto resaltado&lt;/mark&gt;
+&lt;small&gt;Texto secundario&lt;/small&gt;
+
+&lt;!-- Separadores --&gt;
+&lt;br&gt;
+&lt;hr&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>h1 a h6 establecen la jerarquía de encabezados.</li>
+                        <li>p representa un párrafo.</li>
+                        <li>strong indica importancia.</li>
+                        <li>em indica énfasis.</li>
+                        <li>br introduce un salto de línea.</li>
+                        <li>hr representa una separación temática.</li>
+                    </ul>
+
+                </section>
+
+                <!-- ENLACES Y NAVEGACIÓN -->
+
+                <section id="enlaces" class="info-card">
+
+                    <h2>Enlaces y navegación</h2>
+
+                    <p class="descripcion">
+                        Permiten conectar diferentes páginas web, recursos externos
+                        y apartados dentro de un mismo documento.
+                    </p>
+
+                    <pre><code>&lt;!-- Enlace externo --&gt;
+&lt;a href="https://ejemplo.com"&gt;Visitar web&lt;/a&gt;
+
+&lt;!-- Enlace interno --&gt;
+&lt;a href="./contacto.html"&gt;Contacto&lt;/a&gt;
+
+&lt;!-- Ancla dentro de la página --&gt;
+&lt;a href="#contacto"&gt;Ir a contacto&lt;/a&gt;
+
+&lt;!-- Abrir en una nueva pestaña --&gt;
+&lt;a href="https://ejemplo.com" target="_blank" rel="noopener noreferrer"&gt;
+  Visitar web
+&lt;/a&gt;
+
+&lt;!-- Enlace de correo electrónico --&gt;
+&lt;a href="mailto:correo@ejemplo.com"&gt;Enviar correo&lt;/a&gt;
+
+&lt;!-- Menú de navegación --&gt;
+&lt;nav aria-label="Menú principal"&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="index.html"&gt;Inicio&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="about.html"&gt;Sobre mí&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>href indica el destino del enlace.</li>
+                        <li>target="_blank" abre el enlace en otra pestaña o ventana.</li>
+                        <li>rel="noopener noreferrer" mejora la seguridad y privacidad.</li>
+                        <li>Las anclas permiten navegar mediante identificadores.</li>
+                        <li>nav identifica un bloque de navegación.</li>
+                    </ul>
+
+                </section>
+                <!-- LISTAS -->
+
+                <section id="listas" class="info-card">
+
+                    <h2>Listas</h2>
+
+                    <p class="descripcion">
+                        Permiten organizar información mediante listas ordenadas,
+                        desordenadas y de descripción.
+                    </p>
+
+                    <pre><code>&lt;!-- Lista desordenada --&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML5&lt;/li&gt;
+  &lt;li&gt;CSS3&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Lista ordenada --&gt;
+&lt;ol&gt;
+  &lt;li&gt;Crear el documento HTML&lt;/li&gt;
+  &lt;li&gt;Añadir estilos CSS&lt;/li&gt;
+  &lt;li&gt;Incorporar JavaScript&lt;/li&gt;
+&lt;/ol&gt;
+
+&lt;!-- Lista anidada --&gt;
+&lt;ul&gt;
+  &lt;li&gt;Desarrollo web
+    &lt;ul&gt;
+      &lt;li&gt;Frontend&lt;/li&gt;
+      &lt;li&gt;Backend&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;!-- Lista de descripción --&gt;
+&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Lenguaje de marcado&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Lenguaje de estilos&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>ul crea listas sin un orden específico.</li>
+                        <li>ol crea listas ordenadas.</li>
+                        <li>li representa un elemento de una lista.</li>
+                        <li>dl crea listas de descripción.</li>
+                        <li>dt identifica el término y dd su descripción.</li>
+                    </ul>
+
+                </section>
+                <!-- IMÁGENES Y MULTIMEDIA -->
+
+                <section id="multimedia" class="info-card">
+
+                    <h2>Imágenes y multimedia</h2>
+
+                    <p class="descripcion">
+                        HTML5 permite incorporar imágenes, audio y vídeo de forma
+                        nativa, sin necesidad de complementos externos.
+                    </p>
+
+                    <pre><code>&lt;!-- Imagen --&gt;
+&lt;img src="./img/paisaje.jpg"
+     alt="Paisaje de montaña"
+     width="800"
+     height="450"&gt;
+
+&lt;!-- Imagen con carga diferida --&gt;
+&lt;img src="./img/paisaje.jpg"
+     alt="Paisaje de montaña"
+     loading="lazy"&gt;
+
+&lt;!-- Diferentes formatos de imagen --&gt;
+&lt;picture&gt;
+  &lt;source srcset="paisaje.webp" type="image/webp"&gt;
+  &lt;img src="paisaje.jpg" alt="Paisaje de montaña"&gt;
+&lt;/picture&gt;
+
+&lt;!-- Imagen con descripción --&gt;
+&lt;figure&gt;
+  &lt;img src="montana.jpg" alt="Montaña nevada"&gt;
+  &lt;figcaption&gt;Paisaje de invierno&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;!-- Audio --&gt;
+&lt;audio controls&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+
+&lt;!-- Vídeo --&gt;
+&lt;video controls width="640" poster="portada.jpg"&gt;
+  &lt;source src="video.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>src indica la ubicación del archivo multimedia.</li>
+                        <li>alt proporciona una alternativa textual a las imágenes.</li>
+                        <li>loading="lazy" retrasa la carga de imágenes no prioritarias.</li>
+                        <li>picture permite ofrecer diferentes versiones de una imagen.</li>
+                        <li>figure y figcaption relacionan contenido con una descripción.</li>
+                        <li>controls muestra los controles de reproducción.</li>
+                        <li>poster establece la imagen de portada de un vídeo.</li>
+                    </ul>
+
+                </section>
+                <!-- TABLAS -->
+
+                <section id="tablas" class="info-card">
+
+                    <h2>Tablas</h2>
+
+                    <p class="descripcion">
+                        Permiten representar datos relacionados mediante filas y
+                        columnas de forma estructurada.
+                    </p>
+
+                    <pre><code>&lt;table&gt;
+
+  &lt;caption&gt;Tecnologías de desarrollo web&lt;/caption&gt;
+
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope="col"&gt;Tecnología&lt;/th&gt;
+      &lt;th scope="col"&gt;Función&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;HTML5&lt;/td&gt;
+      &lt;td&gt;Estructura&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;CSS3&lt;/td&gt;
+      &lt;td&gt;Diseño&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;td&gt;JavaScript&lt;/td&gt;
+      &lt;td&gt;Interactividad&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+
+  &lt;tfoot&gt;
+    &lt;tr&gt;
+      &lt;td colspan="2"&gt;Total: 3 tecnologías&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tfoot&gt;
+
+&lt;/table&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>table define una tabla.</li>
+                        <li>caption proporciona un título descriptivo.</li>
+                        <li>thead, tbody y tfoot organizan la tabla.</li>
+                        <li>tr representa una fila.</li>
+                        <li>th representa una celda de encabezado.</li>
+                        <li>td representa una celda de datos.</li>
+                        <li>colspan permite ocupar varias columnas.</li>
+                        <li>rowspan permite ocupar varias filas.</li>
+                        <li>scope ayuda a relacionar encabezados y datos.</li>
+                        <li>Las tablas deben utilizarse para datos, no para diseñar páginas.</li>
+                    </ul>
+
+                </section>
+                <!-- FORMULARIOS -->
+
+                <section id="formularios" class="info-card">
+
+                    <h2>Formularios</h2>
+
+                    <p class="descripcion">
+                        Permiten recoger información del usuario mediante campos
+                        de entrada, selectores y botones.
+                    </p>
+
+                    <pre><code>&lt;form action="/procesar" method="post"&gt;
+
+  &lt;fieldset&gt;
+
+    &lt;legend&gt;Datos personales&lt;/legend&gt;
+
+    &lt;label for="nombre"&gt;Nombre&lt;/label&gt;
+    &lt;input type="text" id="nombre" name="nombre"
+           placeholder="Escribe tu nombre" required&gt;
+
+    &lt;label for="email"&gt;Email&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+
+    &lt;label for="password"&gt;Contraseña&lt;/label&gt;
+    &lt;input type="password" id="password" name="password"
+           minlength="8" required&gt;
+
+    &lt;label for="pais"&gt;País&lt;/label&gt;
+    &lt;select id="pais" name="pais"&gt;
+      &lt;option value="es"&gt;España&lt;/option&gt;
+      &lt;option value="fr"&gt;Francia&lt;/option&gt;
+    &lt;/select&gt;
+
+    &lt;label for="mensaje"&gt;Mensaje&lt;/label&gt;
+    &lt;textarea id="mensaje" name="mensaje" rows="5"&gt;&lt;/textarea&gt;
+
+    &lt;label&gt;
+      &lt;input type="checkbox" name="aceptar" required&gt;
+      Acepto las condiciones
+    &lt;/label&gt;
+
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+    &lt;button type="reset"&gt;Limpiar&lt;/button&gt;
+
+  &lt;/fieldset&gt;
+
+&lt;/form&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>form contiene los elementos del formulario.</li>
+                        <li>action indica dónde se enviarán los datos.</li>
+                        <li>method establece el método de envío: GET o POST.</li>
+                        <li>fieldset agrupa campos relacionados.</li>
+                        <li>legend proporciona un título al grupo de campos.</li>
+                        <li>label identifica y describe un campo.</li>
+                        <li>for debe coincidir con el id del campo asociado.</li>
+                        <li>name identifica el dato durante el envío.</li>
+                        <li>required convierte un campo en obligatorio.</li>
+                        <li>minlength y maxlength establecen límites de longitud.</li>
+                        <li>pattern permite validar mediante expresiones regulares.</li>
+                        <li>La validación del navegador no sustituye a la del servidor.</li>
+                    </ul>
+
+                </section>
+                <!-- HTML SEMÁNTICO -->
+
+                <section id="semantica" class="info-card">
+
+                    <h2>HTML semántico</h2>
+
+                    <p class="descripcion">
+                        Las etiquetas semánticas describen la función del contenido,
+                        mejorando la accesibilidad y la comprensión del documento.
+                    </p>
+
+                    <pre><code>&lt;header&gt;
+  &lt;h1&gt;Mi página web&lt;/h1&gt;
+
+  &lt;nav aria-label="Menú principal"&gt;
+    &lt;a href="index.html"&gt;Inicio&lt;/a&gt;
+    &lt;a href="contacto.html"&gt;Contacto&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+
+  &lt;section&gt;
+    &lt;h2&gt;Noticias&lt;/h2&gt;
+
+    &lt;article&gt;
+      &lt;h3&gt;Nueva publicación&lt;/h3&gt;
+
+      &lt;time datetime="2026-11-25"&gt;
+        25 de noviembre de 2026
+      &lt;/time&gt;
+
+      &lt;p&gt;Contenido de la noticia.&lt;/p&gt;
+    &lt;/article&gt;
+  &lt;/section&gt;
+
+  &lt;aside&gt;
+    &lt;p&gt;Información relacionada.&lt;/p&gt;
+  &lt;/aside&gt;
+
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;Derechos reservados.&lt;/p&gt;
+&lt;/footer&gt;
+
+&lt;!-- Contenido desplegable --&gt;
+&lt;details&gt;
+  &lt;summary&gt;Mostrar más&lt;/summary&gt;
+  &lt;p&gt;Información adicional.&lt;/p&gt;
+&lt;/details&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>header representa una cabecera.</li>
+                        <li>nav identifica una sección de navegación.</li>
+                        <li>main contiene el contenido principal.</li>
+                        <li>section agrupa contenido relacionado temáticamente.</li>
+                        <li>article representa contenido independiente.</li>
+                        <li>aside contiene información complementaria.</li>
+                        <li>footer representa el pie de una página o sección.</li>
+                        <li>time representa fechas y horas.</li>
+                        <li>details y summary permiten crear contenido desplegable sin JavaScript.</li>
+                    </ul>
+
+                </section>
+                <!-- ATRIBUTOS GLOBALES -->
+
+                <section id="atributos" class="info-card">
+
+                    <h2>Atributos globales</h2>
+
+                    <p class="descripcion">
+                        Son atributos que pueden utilizarse en los elementos HTML
+                        para modificar su identificación, comportamiento o características.
+                    </p>
+
+                    <pre><code>&lt;!-- Identificador único --&gt;
+&lt;div id="contenedor"&gt;Contenido&lt;/div&gt;
+
+&lt;!-- Clases reutilizables --&gt;
+&lt;div class="info-card destacado"&gt;Tarjeta&lt;/div&gt;
+
+&lt;!-- Información adicional --&gt;
+&lt;p title="Información adicional"&gt;Texto&lt;/p&gt;
+
+&lt;!-- Datos personalizados --&gt;
+&lt;div data-id="123" data-precio="29.99"&gt;Producto&lt;/div&gt;
+
+&lt;!-- Elemento oculto --&gt;
+&lt;div hidden&gt;Contenido oculto&lt;/div&gt;
+
+&lt;!-- Contenido editable --&gt;
+&lt;p contenteditable="true"&gt;Puedes editar este texto&lt;/p&gt;
+
+&lt;!-- Navegación mediante teclado --&gt;
+&lt;div tabindex="0"&gt;Elemento enfocable&lt;/div&gt;
+
+&lt;!-- Idioma del contenido --&gt;
+&lt;p lang="en"&gt;Hello world&lt;/p&gt;
+
+&lt;!-- Estilos en línea --&gt;
+&lt;p style="color: blue;"&gt;Texto azul&lt;/p&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>id identifica un elemento de forma única.</li>
+                        <li>class permite reutilizar estilos en diferentes elementos.</li>
+                        <li>title proporciona información complementaria.</li>
+                        <li>data-* almacena datos personalizados accesibles desde JavaScript.</li>
+                        <li>hidden oculta un elemento.</li>
+                        <li>contenteditable permite editar el contenido.</li>
+                        <li>tabindex controla la posibilidad de recibir el foco.</li>
+                        <li>lang establece el idioma del contenido.</li>
+                        <li>style permite aplicar CSS en línea, aunque es preferible utilizar archivos CSS externos.
+                        </li>
+                    </ul>
+
+                </section>
+                <!-- ACCESIBILIDAD -->
+
+                <section id="accesibilidad" class="info-card">
+
+                    <h2>Accesibilidad (A11y)</h2>
+
+                    <p class="descripcion">
+                        Permite que las páginas web puedan ser utilizadas por personas
+                        con diferentes capacidades y dispositivos de asistencia.
+                    </p>
+
+                    <pre><code>&lt;!-- Imagen informativa --&gt;
+&lt;img src="montana.jpg" alt="Montaña cubierta de nieve"&gt;
+
+&lt;!-- Imagen decorativa --&gt;
+&lt;img src="decoracion.jpg" alt=""&gt;
+
+&lt;!-- Saltar al contenido principal --&gt;
+&lt;a href="#contenido-principal"&gt;Saltar al contenido&lt;/a&gt;
+
+&lt;main id="contenido-principal"&gt;
+  Contenido de la página
+&lt;/main&gt;
+
+&lt;!-- Botón con nombre accesible --&gt;
+&lt;button type="button" aria-label="Cerrar ventana"&gt;
+  X
+&lt;/button&gt;
+
+&lt;!-- Menú desplegable --&gt;
+&lt;button type="button"
+        aria-expanded="false"
+        aria-controls="menu"&gt;
+  Menú
+&lt;/button&gt;
+
+&lt;nav id="menu" hidden&gt;
+  &lt;a href="index.html"&gt;Inicio&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;!-- Mensajes de estado dinámicos --&gt;
+&lt;div aria-live="polite"&gt;&lt;/div&gt;
+
+&lt;!-- Campo accesible --&gt;
+&lt;label for="correo"&gt;Correo electrónico&lt;/label&gt;
+&lt;input type="email" id="correo" name="correo"&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>Utilizar etiquetas semánticas siempre que sea posible.</li>
+                        <li>Proporcionar textos alternativos a las imágenes informativas.</li>
+                        <li>Utilizar alt vacío en imágenes puramente decorativas.</li>
+                        <li>Asociar los campos de formulario con sus etiquetas.</li>
+                        <li>aria-label proporciona un nombre accesible.</li>
+                        <li>aria-expanded indica si un elemento desplegable está abierto.</li>
+                        <li>aria-controls identifica el elemento controlado.</li>
+                        <li>aria-live permite anunciar cambios de contenido.</li>
+                        <li>Garantizar la navegación mediante teclado.</li>
+                        <li>Mantener un contraste adecuado entre texto y fondo.</li>
+                    </ul>
+
+                </section>
+                <!-- BUENAS PRÁCTICAS -->
+
+                <section id="buenas-practicas" class="info-card">
+
+                    <h2>Buenas prácticas</h2>
+
+                    <p class="descripcion">
+                        Recomendaciones para desarrollar páginas web accesibles,
+                        organizadas, eficientes y fáciles de mantener.
+                    </p>
+
+                    <pre><code>&lt;!-- Declarar el idioma --&gt;
+&lt;html lang="es"&gt;
+
+&lt;!-- Vincular estilos externos --&gt;
+&lt;link rel="stylesheet" href="./css/styles.css"&gt;
+
+&lt;!-- Utilizar módulos JavaScript --&gt;
+&lt;script type="module" src="./js/main.js"&gt;&lt;/script&gt;
+
+&lt;!-- Utilizar nombres descriptivos --&gt;
+&lt;section id="contacto" class="seccion"&gt;
+  &lt;h2&gt;Contacto&lt;/h2&gt;
+&lt;/section&gt;
+
+&lt;!-- Optimizar imágenes no prioritarias --&gt;
+&lt;img src="imagen.webp"
+     alt="Descripción de la imagen"
+     loading="lazy"
+     width="800"
+     height="450"&gt;</code></pre>
+
+                    <ul class="lista-detalles">
+                        <li>Utilizar HTML semántico en lugar de abusar de div.</li>
+                        <li>Mantener una indentación consistente.</li>
+                        <li>Utilizar un h1 principal y respetar la jerarquía de encabezados.</li>
+                        <li>Emplear nombres descriptivos para clases e identificadores.</li>
+                        <li>No duplicar identificadores dentro de una página.</li>
+                        <li>Separar HTML, CSS y JavaScript.</li>
+                        <li>Reutilizar componentes y estilos comunes.</li>
+                        <li>Optimizar el tamaño y la carga de imágenes.</li>
+                        <li>Evitar código innecesario o duplicado.</li>
+                        <li>Comprobar el diseño en diferentes dispositivos.</li>
+                        <li>Validar el código mediante herramientas especializadas.</li>
+                    </ul>
+
+                    <h3>Herramientas de validación</h3>
+
+                    <ul class="lista-detalles">
+                        <li>
+                            <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">
+                                W3C Validator
+                            </a> - Validación de documentos HTML.
+                        </li>
+
+                        <li>
+                            <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">
+                                PageSpeed Insights
+                            </a> - Rendimiento y calidad web.
+                        </li>
+
+                        <li>
+                            <a href="https://wave.webaim.org/" target="_blank" rel="noopener noreferrer">
+                                WAVE
+                            </a> - Evaluación de accesibilidad.
+                        </li>
+
+                        <li>
+                            <a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener noreferrer">
+                                MDN Web Docs
+                            </a> - Documentación de desarrollo web.
+                        </li>
+                    </ul>
+
+                </section>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- FOOTER CARGADO DESDE JAVASCRIPT -->
+    <footer id="footer-container" class="footer"></footer>
+
+</body>
+
+</html>
