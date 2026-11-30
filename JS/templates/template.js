@@ -9,7 +9,7 @@ export const header = `
         <li><a href="about.html">About</a></li>
         <li><a href="index.html#skills">Habilidades</a></li>
         <li><a href="index.html#cheatsheets">Cheatsheets</a></li>
-        <li><a href="index.html#recursos">Recursos</a></li>
+        <li><a href="recursos.html">Recursos</a></li>
         <li><a href="contacto.html">Contacto</a></li>
       </ul>
     </nav>
@@ -37,8 +37,8 @@ export const footer = `
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="contacto.html">Contacto</a></li>
-        <li><a href="index.html" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-        <li><a href="index.html" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a href="https://github.com/Cristinator19?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://es.linkedin.com/in/cristina-roda-espinosa-19474612b" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
       </ul>
     </nav>
 

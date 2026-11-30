@@ -1,7 +1,7 @@
 
 /* IMPORTAR TEMPLATES */
 import { header, footer } from "./templates/template.js";
-
+import resourcesGenerator from "./utils/resourcesGenerator.js";
 
 /* IMPORTAR FUNCIONALIDADES */
 import darkMode from "./utils/darkMode.js";
@@ -27,3 +27,4 @@ darkMode();
 menu();
 skillsList();
 cheatsheetsList();
+resourcesGenerator();

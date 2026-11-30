@@ -65,6 +65,11 @@ body.dark-mode {
   display: block;
   width: 18px;
   height: 18px;
+  transition: transform 0.3s ease;
+}
+
+#btnModoOscuro:hover #iconoTema {
+  transform: rotate(25deg);
 }
 body.dark-mode .btn:not(.btn-secondary):hover {
   color: #161e2c; /* Texto oscuro sobre el fondo claro */
@@ -882,6 +887,154 @@ form button:hover {
 
   .cheatsheet-sidebar {
     display: none;
+  }
+
+}
+
+
+/* ---------------- PÁGINA DE RECURSOS ---------------- */
+
+/* CONTENEDOR DE PESTAÑAS */
+
+.resources-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-xs);
+  margin-top: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+/* BOTONES DE LAS PESTAÑAS */
+
+.resource-tab {
+  background-color: var(--white);
+  color: var(--accent);
+
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+
+  padding: 12px 18px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--font-medium);
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* EFECTO AL PASAR EL RATÓN */
+
+.resource-tab:hover {
+  background-color: var(--grey-light);
+  color: var(--primary);
+}
+
+/* PESTAÑA SELECCIONADA */
+
+.resource-tab.active {
+  background-color: var(--accent);
+  color: #ffffff;
+}
+
+
+/* ---------------- PANELES DE RECURSOS ---------------- */
+
+/* Ocultamos todos los paneles por defecto */
+
+.resource-panel {
+  display: none;
+}
+
+/* Mostramos únicamente el panel seleccionado */
+
+.resource-panel.active {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-sm);
+
+  animation: resourcesFadeIn 0.3s ease;
+}
+
+
+/* ---------------- TARJETAS DE RECURSOS ---------------- */
+
+.resource-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  margin-bottom: 0;
+}
+
+.resource-card p {
+  line-height: 1.6;
+}
+
+/* Efecto al pasar el ratón */
+
+.resource-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(52, 152, 219, 0.20);
+}
+
+/* Accesibilidad mediante teclado */
+
+.resource-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+
+/* ---------------- ANIMACIÓN DE RECURSOS ---------------- */
+
+@keyframes resourcesFadeIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+
+/* ---------------- RECURSOS EN MÓVILES ---------------- */
+
+@media (max-width: 768px) {
+
+  .resource-tab {
+    flex: 1 1 140px;
+    text-align: center;
+  }
+  .resource-panel.active {
+    grid-template-columns: 1fr;
+  }
+
+
+}
+
+
+/* ---------------- ACCESIBILIDAD ---------------- */
+
+/* Desactivar animaciones si el usuario lo prefiere */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .resource-panel.active {
+    animation: none;
+  }
+
+  .resource-tab,
+  .resource-card {
+    transition: none;
   }
 
 }
