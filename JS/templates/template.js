@@ -19,6 +19,21 @@ export const header = `
     <img id="iconoTema" src="./img/sun.svg" alt="Modo claro" />
     </button>
 
+    <!-- WIDGET DEL TIEMPO -->
+    <div id="weather-widget" class="weather-widget">
+
+        <div class="weather-info">
+
+            <img id="weather-icon" alt="" />
+
+            <span id="weather-temp">-- °C</span>
+
+        </div>
+
+        <span id="weather-city">Cargando...</span>
+
+    </div>
+
     <!-- Botón hamburguesa -->
     <button class="hamburger" id="hamburger"
       type="button" aria-label="Menú de navegación" aria-expanded="false">

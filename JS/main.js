@@ -2,6 +2,7 @@
 /* IMPORTAR TEMPLATES */
 import { header, footer } from "./templates/template.js";
 import resourcesGenerator from "./utils/resourcesGenerator.js";
+import getWeather from "./utils/weather.js";
 
 /* IMPORTAR FUNCIONALIDADES */
 import darkMode from "./utils/darkMode.js";
@@ -28,3 +29,4 @@ menu();
 skillsList();
 cheatsheetsList();
 resourcesGenerator();
+getWeather();

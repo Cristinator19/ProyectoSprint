@@ -6,6 +6,31 @@ export default function menu() {
   const btnHamburguesa = document.querySelector("#hamburger"); // Selecciona el botón
   const menuNavegacion = document.querySelector(".nav-links"); // Selecciona el menú
   const enlacesMenu = document.querySelectorAll(".nav-links a"); // Selecciona todos los enlaces
+  const widgetTiempo = document.querySelector("#weather-widget");
+  const btnModoOscuro = document.querySelector("#btnModoOscuro");
+
+/* ---------------- ADAPTAR WIDGET DEL TIEMPO ---------------- */
+
+  function adaptarWidgetTiempo() {
+
+      if (window.innerWidth <= 768) {
+
+          // Mover el widget al principio del menú
+          menuNavegacion.prepend(widgetTiempo);
+
+      } else {
+
+          // Devolver el widget al header
+          btnModoOscuro.before(widgetTiempo);
+
+      }
+  }
+  
+  // Adaptar el widget al cargar la página
+  adaptarWidgetTiempo();
+
+  // Adaptar el widget cuando cambia el tamaño de la ventana
+  window.addEventListener("resize", adaptarWidgetTiempo);
 
   /* ABRIR Y CERRAR EL MENÚ */
 

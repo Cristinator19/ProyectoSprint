@@ -528,7 +528,8 @@ body.dark-mode form textarea {
   #menu.active {
     display: flex; /* Muestra el menú usando Flexbox */
     flex-direction: column; /* Organiza el contenido verticalmente */
-    justify-content: center; /* Centra los enlaces en altura */
+    /*justify-content: center; /* Centra los enlaces en altura */
+    justify-content: flex-start;
   }
 
   .menu-list {
@@ -542,7 +543,7 @@ body.dark-mode form textarea {
   .menu-list li {
     width: 90%; /* Cada fila ocupa todo el espacio disponible */
     text-align: center; /* Mantiene el texto centrado */
-    padding: var(--spacing-lg) 0;
+    padding: var(--spacing-md) 0;
     border-bottom: 1px solid var(--grey-light);
   }
 
@@ -550,6 +551,41 @@ body.dark-mode form textarea {
   /* Quitar la línea del último enlace */
   .menu-list li:last-child {
     border-bottom: none;
+  }
+
+
+#menu .weather-widget {
+  width:80%;
+  min-width: 0;
+  max-width: none;
+
+  margin: 0 auto 32px;
+  padding: 10px 12px;
+
+  align-self: center;
+  flex-shrink: 0;
+}
+
+/* ICONO Y TEMPERATURA EN MÓVIL */
+
+#menu .weather-info {
+  height: 38px;
+}
+
+#menu #weather-icon {
+  width: 45px;
+  height: 45px;
+}
+
+#menu #weather-temp {
+  font-size: 22px;
+}
+
+/* CIUDAD EN MÓVIL */
+
+#menu #weather-city {
+  font-size: 12px;
+  margin-top: 0;
 }
 }
 
@@ -767,18 +803,15 @@ form button:hover {
   gap: var(--spacing-md); /* Separación entre tarjetas */
 }
 
-/* RESPONSIVE */
-@media (max-width: 768px) {
-  .about-page .cards-container {
-    grid-template-columns: 1fr; /* Una columna en móviles */
-  }
-}
-
 
 /* ---------------- DISEÑO RESPONSIVE ---------------- */
 
 /* TABLETS Y MÓVILES */
 @media (max-width: 768px) {
+  .about-page .cards-container {
+    grid-template-columns: 1fr; /* Una columna en móviles */
+  }
+  
   .about-presentacion {
     flex-direction: column; /* Coloca la foto encima del texto */
   }
@@ -1037,4 +1070,85 @@ form button:hover {
     transition: none;
   }
 
+}
+
+
+/* ---------------- WIDGET DEL TIEMPO ---------------- */
+
+.weather-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 120px;
+  max-width: 210px;
+
+  margin-left: var(--spacing-md);
+  padding: 5px 12px;
+
+  color: var(--primary);
+  text-align: center;
+
+  /* Diseño del recuadro */
+  background-color: rgba(52, 152, 219, 0.12);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+
+  /* Ocultar mientras se cargan los datos */
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease;
+}
+
+/* WIDGET VISIBLE */
+
+.weather-widget.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* CONTENEDOR DEL ICONO Y TEMPERATURA */
+
+.weather-info {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  width: 100%; 
+  padding-right: 10px;
+}
+
+/* ICONO METEOROLÓGICO */
+
+#weather-icon {
+  display: block;
+  width: 35px;
+  height: 35px;
+  object-fit: contain;
+  transform: scale(1.3);
+}
+
+/* TEMPERATURA */
+
+#weather-temp {
+  font-size: 16px;
+  font-weight: var(--font-bold);
+  white-space: nowrap;
+}
+
+/* CIUDAD */
+
+#weather-city {
+  font-size: 12px;
+  font-weight: var(--font-medium);
+  color: var(--grey-dark);
+
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  margin-top: 0;
 }
