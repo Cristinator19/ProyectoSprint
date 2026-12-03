@@ -3,6 +3,7 @@
 import { header, footer } from "./templates/template.js";
 import resourcesGenerator from "./utils/resourcesGenerator.js";
 import getWeather from "./utils/weather.js";
+import { iniciarFormularioContacto } from "./utils/contacto.js";
 
 /* IMPORTAR FUNCIONALIDADES */
 import darkMode from "./utils/darkMode.js";
@@ -30,3 +31,4 @@ skillsList();
 cheatsheetsList();
 resourcesGenerator();
 getWeather();
+iniciarFormularioContacto();

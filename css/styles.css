@@ -474,7 +474,10 @@ body.dark-mode .btn:not(.btn-secondary),
 body.dark-mode form button {
   color: #ffffff;
 }
-
+/* Cambiar el color del texto al pasar el ratón */
+body.dark-mode form button:not(:disabled):hover {
+  color: #000000;
+}
 /* Color de los campos del formulario */
 body.dark-mode form input,
 body.dark-mode form textarea {
@@ -1151,4 +1154,52 @@ form button:hover {
   text-overflow: ellipsis;
 
   margin-top: 0;
+}
+
+/* ---------------- ESTILOS PARA EL FORMULARIO ---------------- */
+
+/* BOTÓN DESACTIVADO DURANTE EL ENVÍO */
+form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Evitar efectos hover mientras está desactivado */
+form button:disabled:hover {
+  background-color: var(--accent);
+  transform: none;
+  box-shadow: none;
+}
+
+/* MENSAJES DE ESTADO DEL FORMULARIO */
+.contact-status {
+  margin-top: var(--spacing-md);
+  font-size: 15px;
+  font-weight: var(--font-medium);
+  line-height: 1.6;
+}
+
+/* MENSAJE DE ENVÍO CORRECTO */
+.contact-status.success {
+  color: #16a34a;
+}
+
+/* MENSAJE DE ERROR */
+.contact-status.error {
+  color: #dc2626;
+}
+
+/* OCULTAR EL ESPACIO SI NO HAY MENSAJE */
+.contact-status:empty {
+  display: none;
+}
+/* MENSAJES EN MODO OSCURO */
+body.dark-mode .contact-status.success {
+  color: #4ade80;
+}
+
+body.dark-mode .contact-status.error {
+  color: #f87171;
 }

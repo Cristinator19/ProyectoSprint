@@ -24,7 +24,14 @@
         en contacto contigo lo antes posible.
       </p>
 
-      <form action="#" method="post">
+      <form id="contact-form" 
+      action="https://formsubmit.co/3d6fc22b420f5d177cb0fca0fa1406c8" 
+      method="POST">
+
+        <input type="hidden" name="_subject" value="Nuevo mensaje desde CV Portfolio" />
+        <input type="hidden" name="_captcha" value="false" />
+        <input type="hidden" name="_template" value="table" />
+
         <fieldset>
           <legend>Formulario de contacto</legend>
 
@@ -75,7 +82,9 @@
             ></textarea>
           </div>
 
-          <button type="submit">Enviar mensaje</button>
+          <button type="submit" id="contact-submit">Enviar mensaje</button>
+
+          <p id="contact-status" class="contact-status" role="status"></p>
         </fieldset>
       </form>
     </main>

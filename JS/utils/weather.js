@@ -60,7 +60,7 @@ function mostrarTiempo(datos) {
 
     // Mostrar el widget cuando los datos estén disponibles
     document.querySelector("#weather-widget").classList.add("visible");
-    nombreCiudad.textContent = "La línea de la Concepción";
+
 }
 
 function obtenerUbicacionGPS() {
