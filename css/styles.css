@@ -1203,3 +1203,33 @@ body.dark-mode .contact-status.success {
 body.dark-mode .contact-status.error {
   color: #f87171;
 }
+
+/* ---------------- PROYECTOS ---------------- */
+
+/* DISTRIBUCIÓN DE LAS TARJETAS */
+#projects-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* CONTENEDOR DE BOTONES */
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+}
+
+/* CENTRAR LAS ETIQUETAS */
+.project-card .skill-tags {
+  justify-content: center;
+}
+
+/* SOLO 1 COLUMNA EN PANTALLAS PEQUEÑAS */
+@media (max-width: 768px) {
+  #projects-list {
+    grid-template-columns: 1fr;
+  }
+}

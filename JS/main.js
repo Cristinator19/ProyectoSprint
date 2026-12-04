@@ -4,6 +4,7 @@ import { header, footer } from "./templates/template.js";
 import resourcesGenerator from "./utils/resourcesGenerator.js";
 import getWeather from "./utils/weather.js";
 import { iniciarFormularioContacto } from "./utils/contacto.js";
+import { renderProjects } from "./utils/projectsList.js";
 
 /* IMPORTAR FUNCIONALIDADES */
 import darkMode from "./utils/darkMode.js";
@@ -32,3 +33,4 @@ cheatsheetsList();
 resourcesGenerator();
 getWeather();
 iniciarFormularioContacto();
+renderProjects();
